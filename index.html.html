@@ -1,0 +1,1791 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>UPA Santa Luzia - Auxiliar de Diagnóstico e Conduta - ver.: 1.25</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+  :root {
+    --bg: #f0f4f8;
+    --card: #ffffff;
+    --accent: #2563eb;
+    --accent-hover: #1d4ed8;
+    --muted: #64748b;
+    --danger: #ef4444;
+    --warning: #f59e0b;
+    --success: #10b981;
+    --info: #3b82f6;
+    --border: #e2e8f0;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --radius: 16px;
+  }
+  
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    background: var(--bg);
+    color: #1e293b;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: 24px;
+  }
+  
+  .container {
+    max-width: 100%;
+    padding: 0 16px;
+  }
+  
+  /* Header */
+  .header {
+    background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+    color: white;
+    padding: 20px 16px;
+    border-radius: 0 0 var(--radius) var(--radius);
+    margin-bottom: 20px;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+  }
+  
+  .header-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  
+  .header-icon {
+    font-size: 28px;
+    background: rgba(255, 255, 255, 0.2);
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .header-text h1 {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0 0 4px 0;
+  }
+  
+  .header-text p {
+    font-size: 14px;
+    opacity: 0.9;
+    margin: 0;
+  }
+  
+  /* Card */
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+    border: 1px solid var(--border);
+  }
+  
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  
+  .card-icon {
+    background: var(--accent);
+    color: white;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+  }
+  
+  h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: #0f172a;
+  }
+  
+  .card-subtitle {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 16px;
+    line-height: 1.4;
+  }
+  
+  /* Sistemas */
+  .systems-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 12px;
+    margin-top: 8px;
+  }
+  
+  .system-card {
+    background: #f8fafc;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  
+  .system-card:hover {
+    border-color: var(--accent);
+    background: #eff6ff;
+    transform: translateY(-2px);
+  }
+  
+  .system-icon {
+    font-size: 28px;
+    margin-bottom: 8px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .system-name {
+    font-weight: 600;
+    font-size: 14px;
+  }
+  
+  /* Diagnósticos */
+  .diagnoses-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 70vh;
+    overflow-y: auto;
+    margin-bottom: 16px;
+  }
+  
+  .diagnosis-card {
+    background: #f8fafc;
+    border-radius: 12px;
+    padding: 16px;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  
+  .diagnosis-card:hover {
+    border-color: var(--accent);
+    background: #eff6ff;
+    transform: translateX(2px);
+  }
+  
+  .diagnosis-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 8px;
+  }
+  
+  .diagnosis-name {
+    font-weight: 700;
+    font-size: 16px;
+    color: #0f172a;
+  }
+  
+  .diagnosis-keywords {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  
+  .keyword-tag {
+    background: #e2e8f0;
+    color: #475569;
+    padding: 4px 8px;
+    border-radius: 8px;
+    font-size: 12px;
+  }
+  
+  /* Dados Adicionais */
+  .additional-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 50vh;
+    overflow-y: auto;
+    margin-bottom: 16px;
+  }
+  
+  .additional-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    transition: all 0.2s ease;
+    cursor: pointer;
+  }
+  
+  .additional-item:hover {
+    border-color: var(--accent);
+    background: #f8fafc;
+  }
+  
+  .additional-checkbox {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--accent);
+  }
+  
+  .additional-text {
+    flex: 1;
+    font-size: 15px;
+  }
+  
+  /* Conduta */
+  .conduct-result {
+    background: #f8fafc;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 16px;
+    border-left: 4px solid var(--accent);
+  }
+  
+  .conduct-diagnosis-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--border);
+  }
+  
+  .disposition-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: 20px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    font-size: 16px;
+  }
+  
+  .disposition-alta {
+    background: #d1fae5;
+    color: #065f46;
+    border: 2px solid #10b981;
+  }
+  
+  .disposition-observacao {
+    background: #fef3c7;
+    color: #92400e;
+    border: 2px solid #f59e0b;
+  }
+  
+  .disposition-internacao {
+    background: #fee2e2;
+    color: #991b1b;
+    border: 2px solid #ef4444;
+  }
+  
+  .disposition-cross {
+    background: #ede9fe;
+    color: #5b21b6;
+    border: 2px solid #8b5cf6;
+  }
+  
+  .section-title {
+    font-weight: 600;
+    font-size: 16px;
+    margin: 16px 0 8px 0;
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  
+  .section-title i {
+    color: var(--accent);
+  }
+  
+  ul {
+    padding-left: 20px;
+    margin-bottom: 16px;
+  }
+  
+  li {
+    margin-bottom: 8px;
+    font-size: 15px;
+  }
+  
+  /* Botões */
+  .button-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+  }
+  
+  @media (min-width: 480px) {
+    .button-group {
+      flex-direction: row;
+      flex-wrap: wrap;
+    }
+  }
+  
+  .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px 20px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 15px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    flex: 1;
+    min-width: 140px;
+  }
+  
+  .btn-primary {
+    background: var(--accent);
+    color: white;
+  }
+  
+  .btn-primary:hover {
+    background: var(--accent-hover);
+    transform: translateY(-2px);
+  }
+  
+  .btn-secondary {
+    background: white;
+    color: var(--accent);
+    border: 1px solid var(--border);
+  }
+  
+  .btn-secondary:hover {
+    background: #f1f5f9;
+    border-color: var(--accent);
+  }
+  
+  .nav-button {
+    margin-bottom: 20px;
+    width: 100%;
+  }
+  
+  /* Status Bar */
+  .status-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: white;
+    padding: 12px 16px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+  
+  .status-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+  }
+  
+  .status-icon {
+    color: var(--accent);
+    font-size: 16px;
+  }
+  
+  /* Aviso de Vaga */
+  .vaga-warning {
+    background: #fef3c7;
+    border: 2px solid #f59e0b;
+    border-radius: 12px;
+    padding: 16px;
+    margin: 16px 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  
+  .vaga-warning i {
+    color: #d97706;
+    font-size: 20px;
+    margin-top: 2px;
+  }
+  
+  .vaga-warning p {
+    margin: 0;
+    color: #92400e;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  
+  /* Butantan Link */
+  .butantan-link {
+    background: #e0f2fe;
+    border: 2px solid #0ea5e9;
+    border-radius: 12px;
+    padding: 16px;
+    margin: 16px 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  
+  .butantan-link i {
+    color: #0369a1;
+    font-size: 20px;
+  }
+  
+  .butantan-link a {
+    color: #0369a1;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  
+  .butantan-link a:hover {
+    text-decoration: underline;
+  }
+  
+  /* Score Links */
+  .score-link {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+    margin-left: 4px;
+  }
+  
+  .score-link:hover {
+    text-decoration: underline;
+  }
+  
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 3px;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 3px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+  }
+  
+  /* Animação de carregamento */
+  .loading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+  }
+  
+  .loading-spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid #e2e8f0;
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+  
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+  
+  /* Search Bar - REMOVIDA */
+  
+  /* Back button styles */
+  .back-button {
+    margin-bottom: 16px;
+    background: #f1f5f9;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  
+  .back-button:hover {
+    background: #e2e8f0;
+    border-color: var(--accent);
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <div class="header-content">
+        <div class="header-icon">
+          <i class="fas fa-stethoscope"></i>
+        </div>
+        <div class="header-text">
+          <h1>UPA Santa Luzia</h1>
+          <p>Auxiliar de Diagnóstico e Conduta</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Page: Systems Selection -->
+    <div id="page-systems" class="card">
+      <div class="card-header">
+        <div class="card-icon">
+          <i class="fas fa-sitemap"></i>
+        </div>
+        <h2>Sistemas de Urgência/Emergência</h2>
+      </div>
+      <p class="card-subtitle">Selecione um sistema para ver os diagnósticos relacionados</p>
+      
+      <div class="systems-grid" id="systems-list"></div>
+    </div>
+
+    <!-- Page: Diagnoses by System -->
+    <div id="page-diagnoses" class="card" style="display:none">
+      <div class="back-button" id="back-to-systems">
+        <i class="fas fa-arrow-left"></i> Voltar para sistemas
+      </div>
+      
+      <div class="card-header">
+        <div class="card-icon">
+          <i class="fas fa-diagnoses"></i>
+        </div>
+        <h2 id="system-title">Diagnósticos</h2>
+      </div>
+      <p id="system-subtitle" class="card-subtitle">Selecione um diagnóstico para iniciar a avaliação</p>
+      
+      <div id="diagnoses-list" class="diagnoses-list"></div>
+    </div>
+
+    <!-- Page: Additional Data -->
+    <div id="page-additional" class="card" style="display:none">
+      <button id="back-to-diagnoses" class="btn-secondary nav-button">
+        <i class="fas fa-arrow-left"></i> Voltar para diagnósticos
+      </button>
+      
+      <div class="card-header">
+        <div class="card-icon">
+          <i class="fas fa-clipboard-check"></i>
+        </div>
+        <h2 id="add-title">Dados Adicionais</h2>
+      </div>
+      <p id="add-desc" class="card-subtitle">Marque os sinais de gravidade ou fatores que alteram a conduta</p>
+      
+      <div id="additional-list" class="additional-list"></div>
+      
+      <div class="button-group">
+        <button id="to-conduct" class="btn-primary">
+          <i class="fas fa-file-medical"></i> Ver conduta
+        </button>
+        <button id="clear-add" class="btn-secondary">
+          <i class="fas fa-eraser"></i> Limpar seleção
+        </button>
+      </div>
+    </div>
+
+    <!-- Page: Conduct -->
+    <div id="page-conduct" class="card" style="display:none">
+      <button id="back-to-additional" class="btn-secondary nav-button">
+        <i class="fas fa-arrow-left"></i> Voltar para dados adicionais
+      </button>
+      
+      <div class="card-header">
+        <div class="card-icon">
+          <i class="fas fa-procedures"></i>
+        </div>
+        <h2>Conduta Recomendada</h2>
+      </div>
+      
+      <div id="conduct-result" class="conduct-result"></div>
+      
+      <div class="button-group">
+        <button id="start-over" class="btn-primary">
+          <i class="fas fa-user-plus"></i> Novo paciente
+        </button>
+      </div>
+    </div>
+  </div>
+
+<script>
+// --------- DATABASE COMPLETA ----------
+const DB = {
+  "Neurológico": {
+    icon: "🧠",
+    symptoms: ["cefaleia súbita","cefaleia progressiva","tontura","síncope","fraqueza unilateral","alteração de consciência","convulsão","rigidez de nuca","lesão focal neurológica","afasia","parestesia","diplopia","vertigem","ataxia","tremor","mioclonias","amaurose","fotofobia","fonofobia","náusea","vômito"],
+    diagnoses: [
+      {id:'avc_isq', name:'AVC Isquêmico', keywords:["fraqueza unilateral","afasia","alteração de consciência","tontura","lesão focal neurológica","parestesia","diplopia","vertigem","ataxia"], additional:[
+        {id:'t1', label:'Início <4.5 h (janela trombólise)'},
+        {id:'t2', label:'GCS ≤8 / rebaixamento do nível de consciência'},
+        {id:'t3', label:'Instabilidade hemodinâmica'},
+        {id:'t4', label:'Suspeita de hemorragia (vômito em jato / cefaleia "pior da vida")'}        
+      ], rule: add=>{
+        if(add.t2||add.t3||add.t4) return {disp:'Internação', why:['Sinais de gravidade neurológica / hemodinâmica — necessita vaga de UTI'], actions:['Estabilizar ABC, oxigênio, solicitar vaga de UTI']};
+        if(add.t1) return {disp:'CROSS/SIRESP', why:['Janela para tratamento reperfusivo — encaminhar para centro de AVC'], actions:['Contato imediato com CROSS/SIRESP para centro de AVC (Documentos, ECG, TC)']};
+        if(add.t4) return {disp:'CROSS/SIRESP', why:['Sinais de hipertensão intracraniana — encaminhar para centro de AVC'], actions:['Contato imediato com CROSS/SIRESP para centro de AVC (Documentos, ECG, TC)']};
+        return {disp:'Internação', why:['Necessita investigação por imagem e observação'], actions:['TC de crânio na UPA, glicemia, suporte; aguardar vaga no Hospital São Lucas']};
+      }},
+      {id:'avc_hem', name:'AVC Hemorrágico', keywords:["cefaleia súbita","vômito","alteração de consciência","lesão focal neurológica","convulsão","fotofobia"], additional:[
+        {id:'h1', label:'Glasgow baixo (≤8)'},
+        {id:'h2', label:'Instabilidade hemodinâmica'},
+        {id:'h3', label:'Sinais de herniação'},
+        {id:'h4', label:'Coagulopatia / anticoagulado'}
+      ], rule:add=>{
+        return {disp:'CROSS/SIRESP', why:['Hemorragia intracraniana — necessita avaliação neurocirúrgica'], actions:['TC sem contraste na UPA, estabilizar, comunicar CROSS/SIRESP para neurocirurgia']};
+      }},
+      {id:'meningite', name:'Meningite/Encefalite', keywords:["rigidez de nuca","febre","cefaleia","alteração de consciência","fotofobia","fonofobia","convulsão","vômito"], additional:[
+        {id:'m1', label:'Sinais de sepse/instabilidade'},
+        {id:'m2', label:'Comprometimento respiratório / rebaixamento'},
+        {id:'m3', label:'Rash petequial'},
+        {id:'m4', label:'Imunossupressão'}
+      ], rule:add=>{
+        if(add.m1||add.m2||add.m3) return {disp:'Internação', why:['Suspeita de meningite/encefalite grave — necessita vaga de UTI'], actions:['ATB empírico IV na UPA, coleta de exames, TC de crânio e punção lombar se seguro, solicitar vaga de UTI']};
+        return {disp:'Observação/Estabilização', why:['Investigar com TC de crânio e punção lombar conforme necessario'], actions:['Coletas na UPA, avaliar necessidade de ATB, reavaliar em ≤24h na UPA, internar se necessário']};
+      }},
+      {id:'tce', name:'Traumatismo Cranioencefálico (TCE)', keywords:["queda recente","perda de consciência","cefaleia","vômito","alteração de consciência","convulsão","amaurose"], additional:[
+        {id:'c1', label:'Perda de consciência prolongada / amnésia retrograda'},
+        {id:'c2', label:'Sinais de fratura de base de crânio'},
+        {id:'c3', label:'Glasgow ≤13'},
+        {id:'c4', label:'Anticoagulado / coagulopatia'}
+      ], rule:add=>{
+        if(add.c1||add.c2||add.c3||add.c4) return {disp:'CROSS/SIRESP', why:['TCE com red flags — avaliação neurocirúrgica necessária'], actions:['TC cranio na UPA, observação em ambiente monitorizado da UPA, comunicar CROSS/SIRESP para neurocirurgia']};
+        return {disp:'Observação/Estabilização', why:['TCE leve — observação na UPA'], actions:['Orientar acompanhante, analgesia, observação neurológica de 24h na UPA se necessário e solicitação de aval NCR se houver intercorrêncai durante a observação']};
+      }},
+      {id:'crise_conv', name:'Crise Convulsiva / Status Epilepticus', keywords:["convulsão","anosognosia","confusão","alteração de consciência","mioclonias"], additional:[
+        {id:'s1', label:'Crise >5min ou repetidas sem recuperação'},
+        {id:'s2', label:'Instabilidade respiratória / queda de GCS'},
+        {id:'s3', label:'Crise focal com generalização secundária'},
+        {id:'s4', label:'Paciente conhecido epiléptico'}
+      ], rule:add=>{
+        if(add.s1||add.s2) return {disp:'Internação', why:['Status epilepticus — necessita vaga de UTI'], actions:['BZDs IV na UPA, via aérea protegida, considerar intubação na UPA, solicitar vaga de UTI']};
+        return {disp:'Observação/Estabilização', why:['Crise controlada — observar e investigar causa'], actions:['Investigar causa (tóxicos, glicemia) na UPA, ajuste medicação anticonvulsivante, observar ≤24h na UPA']};
+      }},
+      {id:'migrana', name:'Migrânea com Aura/Status Migranoso', keywords:["cefaleia","fotofobia","fonofobia","náusea","vômito","parestesia","aura visual"], additional:[
+        {id:'mg1', label:'Déficit neurológico focal novo'},
+        {id:'mg2', label:'Vômitos incoercíveis'},
+        {id:'mg3', label:'Desidratação'}
+      ], rule:add=>{
+        if(add.mg1) return {disp:'CROSS/SIRESP', why:['Déficit focal — excluir AVC com neurologista'], actions:['Neuroimagem urgente na UPA, comunicar CROSS/SIRESP para avaliação neurológica']};
+        if(add.mg2||add.mg3) return {disp:'Observação/Estabilização', why:['Status migranoso com vômitos'], actions:['Hidratação IV na UPA, antieméticos, analgesia parenteral na UPA, observar ≤24h e internar se necessário']};
+        return {disp:'Alta', why:['Migrânea sem complicações'], actions:['Analgesia na UPA, antieméticos, orientação para retorno se piorar']};
+      }},
+      {id:'sincope', name:'Síncope', keywords:["síncope","tontura","palidez","sudorese"], additional:[
+        {id:'sn1', label:'Lesão traumática na queda'},
+        {id:'sn2', label:'ECG alterado'},
+        {id:'sn3', label:'Idade > 60 anos'},
+        {id:'sn4', label:'Histórico cardíaco prévio'}
+      ], rule:add=>{
+        if(add.sn2||add.sn4) return {disp:'Observação/Estabilização', why:['Síncope cardiogênica suspeita — avaliação pelo emergencista'], actions:['Descartar BAVT e IAM na UPA, avaliação clínica completa, estabalizar e observar 12h-24h na UPA']};
+        if(add.sn1) return {disp:'Observação/Estabilização', why:['Queda com trauma'], actions:['Avaliar lesões na UPA, observar 6-12h na UPA']};
+        return {disp:'Observação/Estabilização', why:['Síncope vasovagal sem complicações'], actions:['Avaliação breve, orientação, observar 2-4h na UPA']};
+      }},
+      {id:'paralisia_facial', name:'Paralisia Facial Periférica (Bell)', keywords:["assimetria facial","fraqueza facial","fechamento ocular incompleto","alteração do paladar"], additional:[
+        {id:'pf1', label:'Dor retroauricular intensa'},
+        {id:'pf2', label:'Comprometimento bilateral'},
+        {id:'pf3', label:'Associada a rash/zoster'},
+        {id:'pf4', label:'Trauma craniano recente'}
+      ], rule:add=>{
+        if(add.pf3||add.pf4) return {disp:'CROSS/SIRESP', why:['Causa secundária — avaliação neurológica especializada'], actions:['Avaliar causa na UPA, imagem se necessário, comunicar CROSS/SIRESP para neurologia']};
+        return {disp:'Alta', why:['Paralisia de Bell idiopática'], actions:['Corticoterapia oral, proteção ocular, seguimento ambulatorial']};
+      }},
+      {id:'radiculopatia', name:'Radiculopatia Cervical/Lombar', keywords:["dor radicular","parestesia","fraqueza muscular","dor cervical","dor lombar"], additional:[
+        {id:'rd1', label:'Déficit motor progressivo'},
+        {id:'rd2', label:'Incontinência urinária/fecal'},
+        {id:'rd3', label:'Trauma recente'},
+        {id:'rd4', label:'Febre/sepse'}
+      ], rule:add=>{
+        if(add.rd1||add.rd2) return {disp:'CROSS/SIRESP', why:['Síndrome da cauda equina/compressão medular — emergência neurocirúrgica'], actions:['Imagem urgente (TC na UPA), comunicar CROSS/SIRESP para neurocirurgia']};
+        return {disp:'Alta', why:['Radiculopatia sem sinais de alarme'], actions:['Analgesia na UPA, reabilitação, seguimento ambulatorial. Se dor persistente e incapacitante ou falha terapeutica oral, internar.']};
+      }},
+      {id:'vertigem', name:'Vertigem', keywords:["vertigem","tontura rotatória","náusea","vômito","nistagmo"], additional:[
+        {id:'vt1', label:'Sintomas neurológicos focais'},
+        {id:'vt2', label:'Perda auditiva súbita'},
+        {id:'vt3', label:'Trauma recente'},
+        {id:'vt4', label:'Idade > 50 anos + fatores de risco vascular'}
+      ], rule:add=>{
+        if(add.vt1||add.vt2) return {disp:'Observação/Estabilização', why:['Excluir AVC/labirintite'], actions:['Avaliação neurológica na UPA, observar 6-12h na UPA']};
+        return {disp:'Alta', why:['VPPB típica'], actions:['Maniobras de reposição na UPA, medicamentos sintomáticos, orientação']};
+      }}
+    ]
+  },
+
+  "Cardiocirculatório": {
+    icon: "❤️",
+    symptoms: ["dor torácica","palpitação","sudorese","desmaio","dispneia","edema","hipotensão","taquicardia","bradicardia","cianose","palidez","frio distal","oligúria","confusão","náusea","vômito","tontura"],
+    diagnoses: [
+      {id:'iam_stemi', name:'SCA com Supra', keywords:["dor torácica","sudorese","náusea","palidez","taquicardia","dispneia","vômito"], additional:[
+        {id:'i1', label:'Início da dor <12H + paciente estável'},
+        {id:'i2', label:'Início da dor <12H + paciente instável'}              
+      ], rule:add=>{
+        if(add.i1) return {disp:'CROSS/SIRESP', why:['Candidato à trombectomia mecânica'], actions:['Iniciar medidas para IAM, solicitar enzimas seriadas, solicitação de cateterismo de resgate via CROSS/SIRESP']};
+        if(add.i2) return {disp:'CROSS/SIRESP', why:['Risco de transporte — realizar trombólise na UPA e solicitar cate via CROSS/SIRESP'], actions:['Estabilização, iniciar trombólise (se não houver contra indicação), troponinas seriadas, reavaliar após trombólise para solicitar via CROSS/SIRESP cateterismo de resgate (sem reperfusão) ou de estratificação de risco (reperfundido).']};
+        return {disp:'CROSS/SIRESP', why:['Fora da janela de resgate - Critério para cate de estratificação de risco'], actions:['Medidas para IAM, solicitar enzimas seriadas, solicitação de cateterismo de estratificação de risco via CROSS/SIRESP, solicitar vaga de UTI']};
+      }},
+      {id:'iam_nstemi', name:'SCA sem Supra (Angina Instável)', keywords:["dor torácica","irradiação","sudorese","palidez","dispneia"], additional:[
+        {id:'n1', label:'Troponina elevada'},
+        {id:'n2', label:'Instabilidade hemodinâmica'},
+        {id:'n3', label:'Dor refratária à nitratos'},
+        {id:'n4', label:'<a href="https://www.mdcalc.com/grace-acs-risk-mortality-calculator" target="_blank" class="score-link">GRACE</a>/<a href="https://www.mdcalc.com/timi-risk-score-ua-nstemi" target="_blank" class="score-link">TIMI</a> alto'}
+      ], rule:add=>{
+        if(add.n2) return {disp:'CROSS/SIRESP', why:['Critério para cate de estratificação de risco'], actions:['Suporte hemodinâmico na UPA; contatar CROSS/SIRESP para cateterismo de estratificação de risco, solicitar vaga de UTI']};
+        if(add.n1||add.n3||add.n4) return {disp:'Internação', why:['SCA de alto risco — internação para monitorização e tratamento'], actions:['Monitoração na UPA, troponinas seriadas, solicitar vaga de UTI']};
+        return {disp:'Observação/Estabilização', why:['Dor torácica de baixo risco — observação e investigação'], actions:['<a href="https://www.mdcalc.com/heart-score-major-cardiac-events" target="_blank" class="score-link">HEART score</a>, troponina seriada, observar ≤24h na UPA']};
+      }},
+      {id:'angina_estavel', name:'Angina Estável', keywords:["dor torácica","dispneia aos esforços"], additional:[
+        {id:'ae1', label:'Fatores de risco múltiplos'},
+        {id:'ae1', label:'Idade > 65 anos'}
+      ], rule:add=>{
+        return {disp:'Alta', why:['Angina estável sem critérios de instabilidade — avaliação pelo emergencista'], actions:['Otimizar terapia, avaliação clínica completa na UPA, encaminhar cardiologia eletiva']};
+      }},
+      {id:'ic_aguda', name:'Insuficiência Cardíaca Aguda / EAP', keywords:["dispneia","ortopneia","crepitações","edema","taquicardia","cianose","oligúria"], additional:[
+        {id:'f1', label:'SpO2 < 92%'},
+        {id:'f2', label:'Hipotensão / instabilidade'},
+        {id:'f3', label:'Edema agudo de pulmão'},
+        {id:'f4', label:'BNP/NT-proBNP muito elevado'}
+      ], rule:add=>{
+        if(add.f2||add.f1||add.f3) return {disp:'Internação', why:['Insuficiência respiratória ou hemodinâmica'], actions:['Oxigênio na UPA, diurético IV, solicitar vaga de UTI']};
+        return {disp:'Observação/Estabilização', why:['IC descompensada sem instabilidade'], actions:['Diurético na UPA, monitorar resposta, reavaliar ≤24h na UPA, internação se necessária']};
+      }},
+      {id:'arritmia', name:'Arritmia Sintomática', keywords:["palpitação","síncope","convulsão","instabilidade","tontura","dor torácica"], additional:[
+        {id:'a1', label:'Instabilidade hemodinâmica (PA baixa, síncope)'},
+        {id:'a2', label:'FV/TV sem pulso'},
+        {id:'a3', label:'FA com resposta ventricular rápida'},
+        {id:'a4', label:'Bradicardia sintomática < 40bpm'}
+      ], rule:add=>{
+        if(add.a2) return {disp:'Observação/Estabilização', why:['Parada cardíaca — atendimento na UPA'], actions:['RCP, desfibrilação na UPA, protocolo ACLS, após estabilizar solicitr vaga de UTI']};
+        if(add.a1||add.a3||add.a4) return {disp:'Observação/Estabilização', why:['Arritmia instável — tratamento na UPA'], actions:['Cardioversão elétrica/química na UPA, monitorização, observar ≤24h, após estabilizar solicitar vaga de UTI']};
+        return {disp:'Observação/Estabilização', why:['Arritmia sintomática sem instabilidade — tratamento e observação'], actions:['Controle farmacológico na UPA, monitorar 6-12h na UPA, após esse período alta ou internação se necessária']};
+      }},
+      {id:'embolia_pulmonar', name:'Embolia Pulmonar', keywords:["dispneia","dor torácica","taquipneia","taquicardia","síncope","hemoptise"], additional:[
+        {id:'ep1', label:'Instabilidade hemodinâmica'},
+        {id:'ep2', label:'<a href="https://www.mdcalc.com/wells-criteria-pulmonary-embolism" target="_blank" class="score-link">Wells</a> > 4.5'},
+        {id:'ep3', label:'D-dímero elevado'},
+        {id:'ep4', label:'TC com defeito de preenchimento'}
+      ], rule:add=>{
+        if(add.ep1) return {disp:'CROSS/SIRESP', why:['EP maciça — quadro gravíssimo'], actions:['Suporte na UPA, anticoagulação, ativar CROSS/SIRESP para centro de referência']};
+        if(add.ep2||add.ep3||add.ep4) return {disp:'CROSS/SIRESP', why:['EP confirmada/suspeita alta — TC angio disponível apenas via CROSS/SIRESP para cirurgia vascular'], actions:['Anticoagulação na UPA, comunicar CROSS/SIRESP para cirurgia vascular']};
+        return {disp:'Observação/Estabilização', why:['Suspeita baixa — investigar na UPA'], actions:['D-dímero, Wells, observar ≤24h na UPA']};
+      }},
+      {id:'tamponamento', name:'Tamponamento Cardíaco', keywords:["hipotensão","taquicardia","dispneia","turgência jugular","pulso paradoxal"], additional:[
+        {id:'tc1', label:'ECG com baixa voltagem/alternância elétrica'},
+        {id:'tc2', label:'Eco com derrame pericárdico + colapso diastólico'},
+        {id:'tc3', label:'Trauma torácico recente'}
+      ], rule:add=>{
+        return {disp:'CROSS/SIRESP', why:['Emergência hemodinâmica — avaliação cardiológica/cirúrgica'], actions:['Suporte na UPA, pericardiocentese se necessário na UPA, contatar CROSS/SIRESP para cirurgia cardíaca']};
+      }},
+      {id:'dissecacao_aortica', name:'Dissecção Aórtica', keywords:["dor torácica","dor interscapular","assimetria de pulsos","paraplegia","síncope","hipotensão"], additional:[
+        {id:'da1', label:'PA diferencial > 20mmHg entre membros'},
+        {id:'da2', label:'RX/TC com alargamento de mediastino'},
+        {id:'da3', label:'Insuficiência aórtica aguda'}
+      ], rule:add=>{
+        return {disp:'CROSS/SIRESP', why:['Emergência cirúrgica vascular'], actions:['Controle de PA na UPA, analgesia, TC urgente na UPA (sem contraste), contatar CROSS/SIRESP para cirurgia vascular']};
+      }},
+      {id:'trombose_venosa', name:'Trombose Venosa Profunda', keywords:["dor em membro","edema unilateral","vermelhidão","calor local"], additional:[
+        {id:'tv1', label:'Sinais de embolia pulmonar'},
+        {id:'tv2', label:'TVP proximal (femoral/ilíaca)'}        
+      ], rule:add=>{
+        if(add.tv1||add.tv2) return {disp:'CROSS/SIRESP', why:['Risco embólico alto — Doppler vascular não disponível na UPA/Hospital São Lucas'], actions:['Anticoagulação na UPA, comunicar CROSS/SIRESP para cirurgia vascular (Doppler não disponível)']};
+        return {disp:'CROSS/SIRESP', why:['TVP distal sem complicações — precisa de confirmação do diagnostico'], actions:['Solicitar valiação da cirurgia vascular via CROSS/SIRESP, anticoagulação inicial na UPA, compressão, elevação do membro.']};
+      }},
+      {id:'obstrucao_arterial', name:'Obstrução Arterial Aguda', keywords:["dor em membro","palidez","frio distal","pulsos ausentes","parestesia","paralisia"], additional:[
+        {id:'oa1', label:'Paralisia/parestesia'},
+        {id:'oa2', label:'Tempo > 6h'},
+        {id:'oa3', label:'FA conhecida'},
+        {id:'oa4', label:'Isquemia crítica'}
+      ], rule:add=>{
+        return {disp:'CROSS/SIRESP', why:['Emergência vascular — Doppler arterial não disponível na UPA/Hospital São Lucas'], actions:['Analgesia potente, anticoagulação, contatar CROSS/SIRESP para cirurgia vascular']};
+      }},
+      {id:'hipertensao_sintomatica', name:'Hipertensão Sintomática', keywords:["cefaleia","visão turva","dor torácica","dispneia","confusão"], additional:[
+        {id:'hs1', label:'PA > 180/120 com lesão de órgão-alvo'},
+        {id:'hs2', label:'Edema agudo de pulmão'},
+        {id:'hs3', label:'AVC/hemorragia intracraniana'},
+        {id:'hs4', label:'Disecção aórtica'}
+      ], rule:add=>{
+        if(add.hs1||add.hs2||add.hs3||add.hs4) return {disp:'Observação/Estabilização', why:['Emergência hipertensiva — tratamento na UPA'], actions:['Redução controlada da PA na UPA, monitorização, observar em até 24h na UPA']};
+        return {disp:'Observação/Estabilização', why:['Hipertensão urgente sem lesão de órgão-alvo'], actions:['Redução gradual na UPA, observar 4-6h na UPA']};
+      }},
+      {id:'hipertensao_assintomatica', name:'Hipertensão Assintomática', keywords:["PA elevada sem sintomas"], additional:[
+        {id:'ha1', label:'PA > 180/110'},
+        {id:'ha2', label:'Primeira crise hipertensiva'},
+        {id:'ha3', label:'Gestante'}
+      ], rule:add=>{
+        return {disp:'Alta', why:['Hipertensão assintomática — otimização ambulatorial'], actions:['Otimizar terapia, orientação, retorno ambulatorial']};
+      }}
+    ]
+  },
+
+  "Vias Aéreas": {
+    icon: "🍂",
+    symptoms: ["dispneia","estridor","tosse","sibilância","voz abafada","hipoxemia","uso de musculatura acessória","cianose","taquipneia","roncos","crepitações","hemoptise","dor torácica","febre","dor de garganta","rinorreia","espirros"],
+    diagnoses: [
+      {id:'asma_exac', name:'Exacerbação Asmática Grave', keywords:["sibilância","dispneia","uso de musculatura acessória","taquipneia","tosse","cianose"], additional:[
+        {id:'r1', label:'SpO2 < 92%'},
+        {id:'r2', label:'Exaustão respiratória / GCS ≤8'},
+        {id:'r3', label:'Fracasso a broncodilatador + O2'},
+        {id:'r4', label:'PEF < 50% do previsto'}
+      ], rule:add=>{
+        if(add.r2||add.r3) return {disp:'Internação', why:['Falha ventilatória — possível necessidade de VM'], actions:['Broncodilatador nebulizado na UPA, corticoide IV, avaliar intubação na UPA, internar no Hospital São Lucas solicitando o recurso adequado (enfermaria ou UTI)']};
+        if(add.r1||add.r4) return {disp:'Observação/Estabilização', why:['Hipoxemia moderada — observar e tratar na UPA'], actions:['Oxigenoterapia na UPA, nebulização, reavaliar ≤24h na UPA, internar se houver necessidade']};
+        return {disp:'Alta', why:['Exacerbação leve'], actions:['Medidas clínicas na UPA, orientações e retorno se piorar']};
+      }},
+      {id:'obstr_sup', name:'Obstrução Aguda de Vias Aéreas Superiores', keywords:["estridor","voz abafada","dispneia","cianose","taquipneia","uso de musculatura acessória"], additional:[
+        {id:'o1', label:'Sinais de obstrução grave (incapacidade falar/engolir)'},
+        {id:'o2', label:'Queda de consciência'},
+        {id:'o3', label:'Epiglotite/supraglotite suspeita'},
+        {id:'o4', label:'Corpo estranho inalado'}
+      ], rule:add=>{
+        if(add.o1||add.o2||add.o3||add.o4) return {disp:'Observação/Estabilização', why:['Via aérea comprometida — avaliação em sala vermelha'], actions:['Intubação de emergência se necessário, tentativa de desobstrução de via aérea, acionar CROSS/SIRESP se necessitar de escopia de vias aéreas']};
+        return {disp:'Observação/Estabilização', why:['Risco potencial — monitorizar na UPA'], actions:['Suporte na UPA, nebulização, observar 6-12h na UPA']};
+      }},
+      {id:'pneumonia_resp', name:'Pneumonia', keywords:["tosse","febre","crepitações","dispneia","hipoxemia","dor torácica","hemoptise"], additional:[
+        {id:'p1', label:'SpO2 <92%'},
+        {id:'p2', label:'Sinais de sepse (PA baixa, lactato alto)'},
+        {id:'p3', label:'<a href="https://www.mdcalc.com/curb-65-severity-community-acquired-pneumonia" target="_blank" class="score-link">CURB-65</a> ≥ 3'},
+        {id:'p4', label:'Comorbidades graves'}
+      ], rule:add=>{
+        if(add.p1||add.p2||add.p3||add.p4) return {disp:'Internação', why:['Pneumonia grave/com complicações'], actions:['Oxigênio na UPA, ATB IV, internar no Hospital São Lucas solicitando o recurso adequado (enfermaria ou UTI)']};
+        return {disp:'Alta', why:['Pneumonia sem sinais de gravidade'], actions:['ATB conforme protocolo, seguimento ambulatorial com orientação de retorno se piora.']};
+      }},
+      {id:'dpoc_exac', name:'Exacerbação de DPOC', keywords:["dispneia","tosse","sibilância","produção de secreção","cianose","uso de musculatura acessória"], additional:[
+        {id:'d1', label:'SpO2 < 88%'},
+        {id:'d2', label:'Acidose respiratória (pH < 7.35)'},
+        {id:'d3', label:'Falência respiratória iminente'},
+        {id:'d4', label:'Comorbidades cardíacas'}
+      ], rule:add=>{
+        if(add.d2||add.d3) return {disp:'Internação', why:['Falência respiratória — possível VM'], actions:['Oxigênio cauteloso na UPA, broncodilatadores, corticoide, internar no Hospital São Lucas']};
+        if(add.d1||add.d4) return {disp:'Observação/Estabilização', why:['Exacerbação moderada'], actions:['Oxigenoterapia na UPA, broncodilatadores, observar ≤24h na UPA, internar se necessário.']};
+        return {disp:'Alta', why:['Exacerbação leve'], actions:['Broncodilatadores na UPA, corticoide oral, orientação']};
+      }},
+      {id:'pneumotorax', name:'Pneumotórax Hipertensivo', keywords:["dispneia","dor torácica","taquipneia","hipoxemia","desvio de traqueia","hipotensão"], additional:[
+        {id:'pt1', label:'Instabilidade hemodinâmica'},
+        {id:'pt2', label:'RX com pneumotórax hipertensivo'},
+        {id:'pt3', label:'Trauma torácico'}
+      ], rule:add=>{
+        if(add.pt1||add.pt2) return {disp:'Observação/Estabilização', why:['Emergência — tratamento na UPA'], actions:['Descompressão com agulha na UPA, drenagem torácica na UPA (ou solicitar avaliação Cirurgia Geral via CROSS/SIRESP), Tc de torax, solicitar internação após estabilização.']};
+        return {disp:'Observação/Estabilização', why:['Pneumotórax sintomático'], actions:['Avaliar punção ou drenagem na UPA, observar 24h na UPA, internar se necessário']};
+      }},
+      {id:'bronquite', name:'Bronquite Aguda', keywords:["tosse","produção de secreção","sibilância","febre baixa","mal-estar"], additional:[
+        {id:'br1', label:'SpO2 < 92%'},
+        {id:'br2', label:'Comorbidades respiratórias graves'},
+        {id:'br3', label:'Sinais de pneumonia'},
+        {id:'br4', label:'Idade > 65 anos'}
+      ], rule:add=>{
+        if(add.br1||add.br2||add.br3) return {disp:'Observação/Estabilização', why:['Bronquite com complicações'], actions:['Oxigenoterapia se necessário na UPA, broncodilatadores, observar 12-24h na UPA, internação se necessário.']};
+        return {disp:'Alta', why:['Bronquite viral simples'], actions:['Sintomáticos na UPA, hidratação, orientação']};
+      }},
+      {id:'faringite', name:'Faringite Aguda', keywords:["dor de garganta","febre","disfagia","adenomegalia cervical"], additional:[
+        {id:'fa1', label:'Dificuldade para deglutir saliva'},
+        {id:'fa2', label:'Estridor/obstrução respiratória'},
+        {id:'fa3', label:'Trismo'},
+        {id:'fa4', label:'<a href="https://www.mdcalc.com/centor-score-modified-mcisaac-strep-pharyngitis" target="_blank" class="score-link">Centor</a> ≥ 3'}
+      ], rule:add=>{
+        if(add.fa1||add.fa2||add.fa3) return {disp:'CROSS/SIRESP', why:['Abscesso/obstrução de via aérea — avaliação otorrinolaringológica'], actions:['ATB IV na UPA, avaliação emergencial, comunicar CROSS/SIRESP para otorrino']};
+        if(add.fa4) return {disp:'Alta', why:['Faringite bacteriana provável — tratamento ambulatorial'], actions:['ATB oral, analgesia na UPA, orientação']};
+        return {disp:'Alta', why:['Faringite viral'], actions:['Analgesia na UPA, orientação']};
+      }},
+      {id:'laringite', name:'Laringite Aguda', keywords:["tosse","rouquidão","voz abafada","febre","mal-estar"], additional:[
+        {id:'la1', label:'Estridor inspiratório'},
+        {id:'la2', label:'Cianose/hipoxemia'},
+        {id:'la3', label:'Criança < 3 anos'},
+        {id:'la4', label:'Epiglotite suspeita'}
+      ], rule:add=>{
+        if(add.la1||add.la2||add.la4) return {disp:'Observação/Estabilização', why:['Obstrução de via aérea — tratamento na UPA'], actions:['Corticoide na UPA, nebulização, observar 12-24h na UPA']};
+        return {disp:'Alta', why:['Laringite simples'], actions:['Corticoide oral, gargarejos, sintomáticos']};
+      }},
+      {id:'sinusite', name:'Sinusite Aguda', keywords:["dor facial","cefaleia","congestão nasal","secreção nasal","febre"], additional:[
+        {id:'si1', label:'Sinais de complicação (celulite orbitária)'},
+        {id:'si2', label:'Imunossupressão'},
+        {id:'si3', label:'Dor intensa refratária'},
+        {id:'si4', label:'Sintomas > 10 dias'}
+      ], rule:add=>{
+        if(add.si1) return {disp:'CROSS/SIRESP', why:['Complicação orbitária/intracraniana — avaliação otorrinolaringológica'], actions:['ATB IV na UPA, avaliação urgente, comunicar CROSS/SIRESP para otorrino']};
+        if(add.si4) return {disp:'Alta', why:['Sinusite bacteriana — tratamento ambulatorial'], actions:['ATB oral, descongestionantes, analgesia na UPA']};
+        return {disp:'Alta', why:['Sinusite viral'], actions:['Sintomáticos na UPA, orientação']};
+      }},
+      {id:'epistaxe', name:'Epistaxe Anterior/Posterior', keywords:["sangramento nasal","hemorragia"], additional:[
+        {id:'ep1', label:'Hemorragia ativa incontrolável'},
+        {id:'ep2', label:'Instabilidade hemodinâmica'},
+        {id:'ep3', label:'Anticoagulado/coagulopatia'},
+        {id:'ep4', label:'Epistaxe posterior'}
+      ], rule:add=>{
+        if(add.ep1||add.ep2||add.ep4) return {disp:'CROSS/SIRESP', why:['Epistaxe grave — avaliação otorrinolaringológica'], actions:['Tamponamento anterior/posterior na UPA, comunicar CROSS/SIRESP para otorrino']};
+        return {disp:'Alta', why:['Epistaxe anterior controlada'], actions:['Compressão na UPA, cauterização se necessário, orientação']};
+      }},
+      {id:'corpo_estranho', name:'Corpo Estranho em Nariz/Ouvido', keywords:["sensação de corpo estranho","dor local","secreção","obstrução"], additional:[
+        {id:'ce1', label:'Obstrução respiratória'},
+        {id:'ce2', label:'Corpo estranho aspirável'},
+        {id:'ce3', label:'Perfuração de septo/tímpano'},
+        {id:'ce4', label:'Infecção secundária'}
+      ], rule:add=>{
+        if(add.ce1||add.ce2) return {disp:'CROSS/SIRESP', why:['Emergência otorrinolaringológica'], actions:['Não manipular na UPA, contatar CROSS/SIRESP para otorrino urgente']};
+        return {disp:'Alta', why:['Corpo estranho não complicado'], actions:['Encaminhar otorrino eletivo, orientação']};
+      }},
+      {id:'abscesso_faringeo', name:'Abscesso Retrofaringeo', keywords:["dor de garganta intensa","disfagia","trismo","febre","desvio de úvula"], additional:[
+        {id:'af1', label:'Obstrução de via aérea'}        
+      ], rule:add=>{
+        return {disp:'CROSS/SIRESP', why:['Emergência otorrinolaringológica — drenagem cirúrgica'], actions:['ATB IV na UPA, contatar CROSS/SIRESP para otorrino urgente, jejum']};
+      }},
+      {id:'resfriado', name:'Resfriado Comum', keywords:["rinorreia","espirros","congestão nasal","tosse","mal-estar","febre baixa"], additional:[
+        {id:'rc1', label:'Febre > 38.5°C'},
+        {id:'rc2', label:'Sinais de complicação (sinusite, otite)'},
+        {id:'rc3', label:'Imunossupressão'},
+        {id:'rc4', label:'Criança < 1 ano'}
+      ], rule:add=>{
+        if(add.rc1||add.rc2) return {disp:'Alta', why:['Resfriado com complicação'], actions:['Sintomáticos na UPA, avaliação para possível infecção secundária']};
+        return {disp:'Alta', why:['Resfriado comum sem complicações'], actions:['Sintomáticos na UPA, hidratação, orientação']};
+      }}
+    ]
+  },
+
+  "Gastroentérico": {
+    icon: "🤢",
+    symptoms: ["dor abdominal","dor em FID","dor em HCD","vômito","diarreia","hematoquezia","melena","icterícia","distensão abdominal","náusea","anorexia","febre","perda de peso","massa abdominal","constipação","azia","pirose","dispepsia"],
+    diagnoses: [
+      {id:'apend', name:'Apendicite Aguda', keywords:["dor em FID","dor abdominal","náusea","vômito","febre","anorexia"], additional:[
+        {id:'ap1', label:'Sinais peritonitais (defesa, rigidez)'},
+        {id:'ap2', label:'Febre alta / leucocitose'}        
+      ], rule:add=>{
+        return {disp:'CROSS/SIRESP', why:['Quadro cirúrgico — avaliação cirúrgica urgente'], actions:['Jejum, analgesia, TC de abdome, comunicar CROSS/SIRESP para cirurgia geral']};
+      }},
+      {id:'cole', name:'Colecistite Aguda', keywords:["dor em HCD","febre","náusea","icterícia","vômito"], additional:[
+        {id:'c1', label:'Sinais de complicação (pus/perfuração)'},
+        {id:'c2', label:'Icterícia obstrutiva / colangite'},
+        {id:'c3', label:'Murphy positivo + febre'},
+        {id:'c4', label:'US com cálculos + espessamento vesicular'}
+      ], rule:add=>{
+        if(add.c1||add.c2) return {disp:'CROSS/SIRESP', why:['Complicação cirúrgica/endoscópica — avaliação especializada'], actions:['Estabilizar na UPA, ATB IV, contactar CROSS/SIRESP para cirurgia geral']};
+        return {disp:'Internação', why:['Colecistite sem complicação — internação para tratamento clínico'], actions:['ATB na UPA, analgesia, internar no Hospital São Lucas']};
+      }},
+      {id:'obstr_int', name:'Obstrução Intestinal', keywords:["distensão abdominal","vômito","ausência de evacuação","dor abdominal","constipação"], additional:[
+        {id:'o1', label:'Sinais de estrangulamento / peritonite'},
+        {id:'o2', label:'Instabilidade hemodinâmica'},
+        {id:'o3', label:'Vômitos fecais'},
+        {id:'o4', label:'RX/TC com níveis hidroaéreos'}
+      ], rule:add=>{
+        return {disp:'CROSS/SIRESP', why:['Obstrução/estrangulamento — avaliação cirúrgica urgente'], actions:['Jejum, líquidos IV, contactar CROSS/SIRESP para cirurgia']};
+      }},
+      {id:'pancreatite', name:'Pancreatite Aguda', keywords:["dor em faixa","vômito","náusea","histórico etilismo","icterícia","distensão abdominal"], additional:[
+        {id:'p1', label:'Sinais de gravidade (lactato alto, falência orgânica)'},
+        {id:'p2', label:'<a href="https://www.mdcalc.com/ransons-criteria-mortality-pancreatitis" target="_blank" class="score-link">Ranson</a>/<a href="https://www.mdcalc.com/bisap-score-acute-pancreatitis" target="_blank" class="score-link">BISAP</a> ≥ 3'},
+        {id:'p3', label:'Icterícia leve ou ausente'},
+        {id:'p4', label:'Dor epigastrica'}
+      ], rule:add=>{
+        if(add.p1||add.p2) return {disp:'Internação', why:['Pancreatite grave — internação necessária'], actions:['Hidratação EV agressiva na UPA, analgesia, internar no Hospital São Lucas']};
+        return {disp:'Observação/Estabilização', why:['Pancreatite leve-moderada — tratamento na UPA'], actions:['Hidratação na UPA, analgesia, reavaliar ≤24h na UPA, internar se necessario.']};
+      }},
+      {id:'hda', name:'Hemorragia Digestiva Alta', keywords:["hematêmese","melena","hipotensão","palidez","taquicardia","síncope","dor abdominal"], additional:[
+        {id:'h1', label:'Instabilidade hemodinâmica / choque'},
+        {id:'h2', label:'Transfusão necessária'},
+        {id:'h3', label:'Hb < 7 g/dL'},
+        {id:'h4', label:'Evento único de pouca quantidade'}
+      ], rule:add=>{
+        if(add.h1||add.h2||add.h3) return {disp:'CROSS/SIRESP', why:['Hemorragia grave — avaliação endoscópica urgente'], actions:['Estabilizar na UPA, transfundir conforme protocolo, contatar CROSS/SIRESP para endoscopia']};
+        return {disp:'Observação/Estabilização', why:['Hemorragia digestiva — Observação de 24h com medidas clínicas'], actions:['Hidratação venosa, manter NPO, Omeprazol dose dobrada, avaliar evolução em 24h, se necessário solicitar avaliaçãocia CROSS/SIRESP']};
+      }},
+      {id:'diverticulite', name:'Diverticulite Aguda', keywords:["dor em FIE","febre","alteração do hábito intestinal","distensão abdominal"], additional:[
+        {id:'dv1', label:'Sinais de perfuração/peritonite'},
+        {id:'dv2', label:'Abscesso identificado'},
+        {id:'dv3', label:'Instabilidade hemodinâmica'},
+        {id:'dv4', label:'<a href="https://radiopaedia.org/articles/hinchey-classification" target="_blank" class="score-link">Hinchey</a> ≥ II'}
+      ], rule:add=>{
+        if(add.dv1||add.dv2||add.dv3) return {disp:'CROSS/SIRESP', why:['Complicação cirúrgica'], actions:['ATB IV na UPA, jejum, contatar CROSS/SIRESP para avaliação da cirurgia geral']};
+        return {disp:'Observação/Estabilização', why:['Crise de Diverticulite'], actions:['TC de abdome, ATB IV na UPA, analgesia, laxativos osmóticos, hidratação venosa, reavaliar em 24h, internar se necessário.']};
+      }},
+      {id:'isquemia_mesenterica', name:'Isquemia Mesentérica', keywords:["dor abdominal desproporcional","distensão abdominal","diarreia sanguinolenta","hipotensão","acidose metabólica"], additional:[
+        {id:'im1', label:'Acidose láctica grave'},
+        {id:'im2', label:'Instabilidade hemodinâmica'},
+        {id:'im3', label:'FA ou trombofilia conhecida'},
+        {id:'im4', label:'TC com pneumatose intestinal'}
+      ], rule:add=>{
+        return {disp:'CROSS/SIRESP', why:['Emergência cirúrgica vascular'], actions:['Resuscitação na UPA, ATB, contato CROSS/SIRESP para cirurgia vascular urgente']};
+      }},
+      {id:'gastroenterite', name:'Gastroenterite Aguda', keywords:["diarreia","vômito","náusea","dor abdominal","febre","desidratação"], additional:[
+        {id:'ge1', label:'Desidratação grave'},
+        {id:'ge2', label:'Hipovolemia/choque'},
+        {id:'ge3', label:'Eletrólitos alterados'},
+        {id:'ge4', label:'Idoso/criança < 2 anos'}
+      ], rule:add=>{
+        if(add.ge1||add.ge2||add.ge3) return {disp:'Observação/Estabilização', why:['Desidratação moderada/grave — tratamento na UPA'], actions:['Hidratação IV na UPA, correção eletrolítica, observar 12-24h na UPA']};
+        return {disp:'Alta', why:['Gastroenterite leve'], actions:['Hidratação oral, dieta, sintomáticos na UPA']};
+      }},
+      {id:'sindrome_icterica_obstrutiva', name:'Síndrome Ictérica Obstrutiva', keywords:["icterícia","colúria","acolia","prurido","dor em HCD"], additional:[
+        {id:'io1', label:'Febre + dor (colangite)'},
+        {id:'io2', label:'RNI prolongado'},
+        {id:'io3', label:'US com dilatação de vias biliares'},
+        {id:'io4', label:'Sepse/instabilidade'}
+      ], rule:add=>{
+        if(add.io1||add.io4) return {disp:'CROSS/SIRESP', why:['Colangite — avaliação cirúrgica urgente'], actions:['ATB IV na UPA, contatar CROSS/SIRESP para cirurgia geral']};
+        return {disp:'Internação', why:['Icterícia obstrutiva — avaliação cirúrgica necessária'], actions:['solicitar avaliação via CROSS/SIRESP para cirurgia geral']};
+      }},
+      {id:'sindrome_icterica_nao_obstrutiva', name:'Síndrome Ictérica Não Obstrutiva', keywords:["icterícia","astenia","anorexia","mal-estar"], additional:[
+        {id:'in1', label:'INR > 1.5'},
+        {id:'in2', label:'Encefalopatia hepática'},
+        {id:'in3', label:'Ascite'},
+        {id:'in4', label:'Hepatite aguda grave'}
+      ], rule:add=>{
+        if(add.in1||add.in2||add.in3) return {disp:'Internação', why:['Hepatopatia descompensada'], actions:['Internação no Hospital São Lucas para compensação']};
+        return {disp:'Alta', why:['Icterícia não obstrutiva leve'], actions:['Exames ambulatoriais, seguimento na UBS']};
+      }},
+      {id:'ulcera_peptica', name:'Úlcera Péptica', keywords:["dor epigástrica","azia","pirose","náusea","vômito"], additional:[
+        {id:'up1', label:'Sinais de perfuração'},
+        {id:'up2', label:'Hemorragia digestiva'},
+        {id:'up3', label:'Obstrução gástrica'},
+        {id:'up4', label:'Ulcera infectada (H. pylori +)'}
+      ], rule:add=>{
+        if(add.up1||add.up2||add.up3) return {disp:'CROSS/SIRESP', why:['Complicação de úlcera — avaliação cirúrgica'], actions:['Jejum na UPA, ATB se perfurada, contatar CROSS/SIRESP para avaliação cirúrgica']};
+        return {disp:'Alta', why:['Úlcera não complicada — tratamento ambulatorial'], actions:['PPI na UPA, dieta, investigação H. pylori ambulatorial']};
+      }},
+      {id:'hemorroidas', name:'Hemorroidas Sintomáticas', keywords:["sangramento anal","dor anal","prurido anal","prolapso hemorroidário"], additional:[
+        {id:'hm1', label:'Hemorragia ativa importante'},
+        {id:'hm2', label:'Trombose hemorroidária dolorosa'},
+        {id:'hm3', label:'Anemia'},
+        {id:'hm4', label:'Prolapso irredutível'}
+      ], rule:add=>{
+        if(add.hm1||add.hm2||add.hm4) return {disp:'CROSS/SIRESP', why:['Hemorroidas complicadas — avaliação da cirurgia geral'], actions:['Tratamento tópico na UPA, analgesia, comunicar CROSS/SIRESP para cirurgia geral']};
+        return {disp:'Alta', why:['Hemorroidas não complicadas'], actions:['Tratamento conservador na UPA, orientação']};
+      }},
+      {id:'lumbago', name:'Lombalgia Aguda', keywords:["dor lombar","rigidez","limitação funcional"], additional:[
+        {id:'lb1', label:'Déficit neurológico'},
+        {id:'lb2', label:'Trauma significativo'},
+        {id:'lb3', label:'Sem melhora com analgesia'},
+        {id:'lb4', label:'Incontinência urinária/fecal'}
+      ], rule:add=>{
+        if(add.lb1||add.lb4) return {disp:'CROSS/SIRESP', why:['Síndrome da cauda equina — emergência neurocirúrgica'], actions:['Analgesia na UPA, comunicar CROSS/SIRESP para neurocirurgia']};
+        if(add.lb3) return {disp:'CROSS/SIRESP', why:['Dor persistente — avaliação especializada'], actions:['Analgesia potente na UPA, imagem, comunicar CROSS/SIRESP para ortopedia']};
+        return {disp:'Alta', why:['Lombalgia mecânica'], actions:['Analgesia na UPA, repouso relativo, reabilitação ambulatorial']};
+      }},
+      {id:'contratura_muscular', name:'Contratura Muscular', keywords:["dor muscular localizada","rigidez","limitação do movimento","espasmo muscular"], additional:[
+        {id:'cm1', label:'Trauma significativo'},
+        {id:'cm2', label:'Febre/sinais de infecção'},
+        {id:'cm3', label:'Déficit neurológico'},
+        {id:'cm4', label:'Rabdomiólise suspeita'}
+      ], rule:add=>{
+        if(add.cm2||add.cm3||add.cm4) return {disp:'Observação/Estabilização', why:['Excluir causas secundárias'], actions:['Avaliação na UPA, exames se necessário, observar 4-6h']};
+        return {disp:'Alta', why:['Contratura muscular simples'], actions:['Analgesia na UPA, relaxante muscular, repouso, orientação']};
+      }},
+      {id:'constipacao', name:'Constipação Intestinal', keywords:["ausência de evacuação","distensão abdominal","desconforto abdominal"], additional:[
+        {id:'co1', label:'Vômitos'},
+        {id:'co2', label:'Dor abdominal intensa'},
+        {id:'co3', label:'Sinais de obstrução'},
+        {id:'co4', label:'Febre'}
+      ], rule:add=>{
+        if(add.co1||add.co2||add.co3) return {disp:'Observação/Estabilização', why:['Constipação complicada'], actions:['Avaliação na UPA, enema RETAL se necessário, manitol VO se necessário, alta após evacuação']};
+        return {disp:'Alta', why:['Constipação simples'], actions:['Laxantes, orientação dietética, seguimento']};
+      }}
+    ]
+  },
+
+  "Pele e mucosas": {
+    icon: "🤕",
+    symptoms: ["eritema","dor local","febre","secreção","necrose","bolhas","ferida","sinais de infecção local","prurido","edema local","calor local","linfadenopatia","ulceração","petequeas","equimoses","rash","vesículas","pústulas"],
+    diagnoses: [
+      {id:'celulite', name:'Celulite/Erisipela Grave', keywords:["eritema","dor local","febre","edema local","calor local","linfadenopatia"], additional:[
+        {id:'p1', label:'Sinais sistêmicos (febre alta/taquicardia)'},
+        {id:'p2', label:'Comprometimento profundo'},
+        {id:'p3', label:'Diabetes/immunossupressão'},
+        {id:'p4', label:'Progressão rápida'}
+      ], rule:add=>{
+        if(add.p2||add.p1||add.p3||add.p4) return {disp:'Internação', why:['Infecção grave/profunda — internação para ATB IV'], actions:['Iniciar medidas analgesicas e compensação, internar no Hospital São Lucas']};
+        return {disp:'Alta', why:['Infecção leve sem sinais sistêmicos'], actions:['ATB oral na UPA e seguimento ambulatorial']};
+      }},
+      {id:'fasceite', name:'Fasceíte Necrosante', keywords:["dor intensa desproporcional","bolhas","necrose","sepse","edema local","crepitação"], additional:[
+        {id:'f1', label:'Progressão rápida da lesão'},
+        {id:'f2', label:'Sinais de sepse'},
+        {id:'f3', label:'Crepitação/bolhas hemorrágicas'},
+        {id:'f4', label:'<a href="https://www.mdcalc.com/lrinec-score-necrotizing-fasciitis" target="_blank" class="score-link">LRINEC</a> score ≥ 6'}
+      ], rule:add=>{
+        return {disp:'CROSS/SIRESP', why:['Necessidade de desbridamento cirúrgico urgente'], actions:['ATB de amplo espectro IV na UPA, controle de origem, comunicar CROSS/SIRESP para cirurgia']};
+      }},
+      {id:'qrc', name:'Queimadura Moderada/Grave', keywords:["queimadura","area extensa","hipotermia","dor intensa","bolhas","necrose"], additional:[
+        {id:'q1', label:'Área>10% QA adulto ou via aérea comprometida'},
+        {id:'q2', label:'Queimadura facial/respiratória'},
+        {id:'q3', label:'Queimadura circular'},
+        {id:'q4', label:'Queimadura química/elétrica'}
+      ], rule:add=>{
+        if(add.q1||add.q2||add.q3||add.q4) return {disp:'CROSS/SIRESP', why:['Queimadura grave — centro de queimados'], actions:['Resfriar na UPA, analgesia, considerar intubação se necessário, transferir via CROSS/SIRESP']};
+        return {disp:'Internação', why:['Queimadura que exige internação'], actions:['Cuidar ferida na UPA, analgesia, hidratação vogorosa, internar no Hospital São Lucas']};
+      }},
+      {id:'sindrome_stevens', name:'Síndrome de Stevens-Johnson/NET', keywords:["bolhas","erosões mucosas","febre","mal-estar","rash","conjuntivite"], additional:[
+        {id:'ss1', label:'Comprometimento >10% SC'},
+        {id:'ss2', label:'Comprometimento de mucosas'},
+        {id:'ss3', label:'Instabilidade hemodinâmica'},
+        {id:'ss4', label:'Histórico de droga recente'}
+      ], rule:add=>{
+        return {disp:'CROSS/SIRESP', why:['Emergência dermatológica — centro de referência'], actions:['Suspender droga suspeita, hidratação na UPA, cuidados com pele, transferir via CROSS/SIRESP']};
+      }},
+      {id:'abcesso', name:'Abcesso Complicado', keywords:["dor local","febre","secreção","flutuação","eritema"], additional:[
+        {id:'ab1', label:'Sinais sistêmicos'},
+        {id:'ab2', label:'Abcesso facial/perianal'},
+        {id:'ab3', label:'Immunossupressão'},
+        {id:'ab4', label:'Abcesso >5cm'}
+      ], rule:add=>{
+        if(add.ab1||add.ab2||add.ab3) return {disp:'CROSS/SIRESP', why:['Abcesso complicado — avaliação cirúrgica'], actions:['Drenagem na UPA, ATB IV, comunicar CROSS/SIRESP para cirurgia se necessário']};
+        return {disp:'Alta', why:['Abcesso simples — tratamento na UPA'], actions:['Drenagem na UPA, ATB oral, curativo na UPA']};
+      }},
+      {id:'ulcera_infectada', name:'Úlcera Infectada', keywords:["ferida","secreção","dor local","eritema","odor fétido"], additional:[
+        {id:'ui1', label:'Pontos de necrose'},
+        {id:'ui2', label:'Osteomielite suspeita'},
+        {id:'ui3', label:'Diabetes com pé infectado'},
+        {id:'ui4', label:'Imunossupressão'}
+      ], rule:add=>{
+        if(add.ui1||add.ui2||add.ui3) return {disp:'CROSS/SIRESP', why:['Infecção/Acometimento grave — avaliação ortopédica/cirúrgica'], actions:['ATB IV na UPA, desbridamento na UPA, comunicar CROSS/SIRESP para ortopedia ou cirurgia']};
+        return {disp:'Alta', why:['Úlcera superficial infectada'], actions:['ATB oral na UPA, curativos na UPA, seguimento ambulatorial']};
+      }},
+      {id:'pe_diabetico', name:'Pé Diabético Infectado', keywords:["ferida","secreção","dor","eritema","deformidade","perda de sensibilidade"], additional:[
+        {id:'pd1', label:'Sinais sistêmicos'},
+        {id:'pd2', label:'Presença de pus'},        
+        {id:'pd3', label:'Glicemia descontrolada'}
+      ], rule:add=>{
+        if(add.pd1||add.pd2) return {disp:'Internação', why:['Pé diabético complexo — necessário tratamento hospitalar'], actions:['Se houver complicação vascular ou necrose deve solicitar avaliação vascular via CROSS/SIRESP antes de pedir internação.']};
+        return {disp:'Alta', why:['Pé diabético não complicado'], actions:['ATB oral na UPA, curativos na UPA, seguimento ambulatorial']};
+      }},
+      {id:'catapora', name:'Varicela (Catapora)', keywords:["vesículas","febre","prurido","mal-estar","rash"], additional:[
+        {id:'cat1', label:'Complicações (pneumonite, encefalite)'},
+        {id:'cat2', label:'Imunossupressão'},
+        {id:'cat3', label:'Gestante'},
+        {id:'cat4', label:'Adulto > 20 anos'}
+      ], rule:add=>{
+        if(add.cat1||add.cat2||add.cat3) return {disp:'CROSS/SIRESP', why:['Varicela complicada — avaliação infectológica'], actions:['Aciclovir IV na UPA, isolamento, comunicar CROSS/SIRESP para infectologia']};
+        return {disp:'Alta', why:['Varicela não complicada'], actions:['Sintomáticos na UPA, isolamento domiciliar']};
+      }},
+      {id:'escarlatina', name:'Escarlatina', keywords:["rash","febre","dor de garganta","língua em framboesa","descamação"], additional:[
+        {id:'es1', label:'Febre alta persistente'},
+        {id:'es2', label:'Sinais de complicação (glomerulonefrite)'},
+        {id:'es3', label:'Imunossupressão'},
+        {id:'es4', label:'Criança < 3 anos'}
+      ], rule:add=>{
+        if(add.es1||add.es2) return {disp:'Observação/Estabilização', why:['Escarlatina grave — tratamento na UPA'], actions:['Penicilina na UPA, observar resposta 12-24h na UPA']};
+        return {disp:'Alta', why:['Escarlatina não complicada'], actions:['Penicilina oral, sintomáticos na UPA']};
+      }},
+      {id:'conjuntivite_viral', name:'Conjuntivite Viral', keywords:["olho vermelho","secreção aquosa","prurido ocular","fotofobia"], additional:[
+        {id:'cv1', label:'Visão diminuída'},
+        {id:'cv2', label:'Dor ocular intensa'},
+        {id:'cv3', label:'Cornea comprometida'},
+        {id:'cv4', label:'Imunossupressão'}
+      ], rule:add=>{
+        if(add.cv1||add.cv2||add.cv3) return {disp:'CROSS/SIRESP', why:['Comprometimento ocular — avaliação oftalmológica urgente'], actions:['Encaminhamento urgente via CROSS/SIRESP para oftalmologia']};
+        return {disp:'Alta', why:['Conjuntivite viral simples'], actions:['Lubrificantes na UPA, compressas frias, higiene, orientação']};
+      }},
+      {id:'conjuntivite_purulenta', name:'Conjuntivite Bacteriana Purulenta', keywords:["olho vermelho","secreção purulenta","pálpebras coladas","dor ocular"], additional:[
+        {id:'cp1', label:'Visão diminuída'},
+        {id:'cp2', label:'Úlcera de córnea suspeita'},
+        {id:'cp3', label:'Trauma ocular recente'},
+        {id:'cp4', label:'Lente de contato usuário'}
+      ], rule:add=>{
+        if(add.cp1||add.cp2) return {disp:'CROSS/SIRESP', why:['Comprometimento corneano — avaliação oftalmológica urgente'], actions:['Encaminhamento urgente via CROSS/SIRESP para oftalmologia']};
+        return {disp:'Alta', why:['Conjuntivite bacteriana simples'], actions:['Colírio, higiene, orientação']};
+      }},
+      {id:'picada_inseto', name:'Picada de Inseto', keywords:["prurido","eritema","edema local","dor local"], additional:[
+        {id:'pi1', label:'Reação anafilática'},
+        {id:'pi2', label:'Infecção secundária'},
+        {id:'pi3', label:'Edema importante'},
+        {id:'pi4', label:'Sinais sistêmicos'}
+      ], rule:add=>{
+        if(add.pi1) return {disp:'Observação/Estabilização', why:['Reação alérgica grave'], actions:['Adrenalina se necessário, anti-histamínico na UPA, observar 4-6h']};
+        if(add.pi2||add.pi4) return {disp:'Alta', why:['Picada infectada/complicação'], actions:['ATB se necessário, curativo, orientação']};
+        return {disp:'Alta', why:['Picada simples'], actions:['Anti-histamínico, analgésico, orientação']};
+      }},
+      {id:'picada_aranha', name:'Picada de Aranha, Escorpiões e Lacraias', keywords:["dor local","eritema","necrose","febre","mal-estar"], additional:[
+        {id:'pa1', label:'Sinais de aranha loxoscelismo (necrose)'},
+        {id:'pa2', label:'Sinais de aranha latrodectismo (dor intensa)'},
+        {id:'pa3', label:'Sinais sistêmicos'}        
+      ], rule:add=>{
+        if(add.pa1||add.pa2||add.pa3) return {disp:'Observação/Estabilização', why:['Picada venenosa'], actions:['Analgesia na UPA, ATB se necessário, contactar instituto Butantan para orientações: https://butantan.gov.br/atendimento-medico/primeiro-socorros']};
+        return {disp:'Alta', why:['Picada não venenosa'], actions:['Analgesia, curativo, orientação. Na dúvida, contactar instituto Butantan para orientações: https://butantan.gov.br/atendimento-medico/primeiro-socorros']};      
+      }}
+    ]
+  },
+
+  "Geniturinario": {
+    icon: "💦",
+    symptoms: ["disúria","febre","dor lombar","hematuria","retenção urinária","dor em flanco","poliúria","urgência miccional","corrimento","prurido genital","massa escrotal","dor testicular","anúria","oligúria","incontinência","dor suprapúbica"],
+    diagnoses: [
+      {id:'cistite', name:'Cistite Não Complicada', keywords:["disúria","urgência miccional","poliúria","dor suprapúbica"], additional:[
+        {id:'u1', label:'Febre / dor lombar (sugere pielonefrite)'},
+        {id:'u2', label:'Gravidez'},
+        {id:'u3', label:'Diabetes/immunossupressão'},
+        {id:'u4', label:'ITU recorrente'}
+      ], rule:add=>{
+        if(add.u1||add.u2||add.u3) return {disp:'Observação/Estabilização', why:['Suspeita de pielonefrite ou complicação'], actions:['ATB IV se necessário na UPA, hidratação, observar 12-24h na UPA, internar se necessário']};
+        return {disp:'Alta', why:['ITU não complicada — tratamento ambulatorial'], actions:['ATB oral e seguimento']};
+      }},
+      {id:'pielonef', name:'Pielonefrite Aguda', keywords:["febre","dor lombar","disúria","náusea","vômito"], additional:[
+        {id:'p1', label:'Hipotensão / vômitos incapacitantes'},
+        {id:'p2', label:'Sepse / instabilidade'},
+        {id:'p3', label:'Obstrução urinária'},
+        {id:'p4', label:'Gravidez'}
+      ], rule:add=>{
+        if(add.p1||add.p2||add.p3||add.p4) return {disp:'Internação', why:['Pielonefrite complicada — internação para ATB IV'], actions:['ATB IV na UPA, hidratação, internar no Hospital São Lucas']};
+        return {disp:'Observação/Estabilização', why:['Pielonefrite leve — tratamento na UPA'], actions:['ATB IV/oral na UPA, hidratação, observar ≤24h na UPA']};
+      }},
+      {id:'colica_renal', name:'Cólica Renal / Cólica Ureteral', keywords:["dor em flanco","hematuria","vômito","náusea"], additional:[
+        {id:'c1', label:'Obstrução urinária bilateral ou anúria'},
+        {id:'c2', label:'Instabilidade hemodinâmica'},
+        {id:'c3', label:'Infecção associada'},
+        {id:'c4', label:'Rim único transplantado'}
+      ], rule:add=>{
+        if(add.c1||add.c2||add.c3||add.c4) return {disp:'CROSS/SIRESP', why:['Obstrução grave/complicação — avaliação urológica'], actions:['Analgesia IV na UPA, hidratação, avaliação imagiológica na UPA, comunicar CROSS/SIRESP para urologia']};
+        return {disp:'Alta', why:['Cólica renal sem complicação — tratamento sintomático'], actions:['Analgésicos na UPA, exame de imagem ambulatorial/urgente conforme necessidade']};
+      }},
+      {id:'orquite', name:'Orquite/Epididimite Aguda', keywords:["dor testicular","febre","edema escrotal","eritema escrotal"], additional:[
+        {id:'or1', label:'Sinais de sepse'},
+        {id:'or2', label:'Dúvida com torção'},
+        {id:'or3', label:'Abcesso formado'},
+        {id:'or4', label:'Doppler com alteração de fluxo'}
+      ], rule:add=>{
+        if(add.or1||add.or2) return {disp:'CROSS/SIRESP', why:['Infecção grave ou dúvida diagnóstica — avaliação urológica'], actions:['ATB IV na UPA, comunicar CROSS/SIRESP para urologia']};
+        return {disp:'Alta', why:['Orquite não complicada'], actions:['ATB oral na UPA, analgesia, repouso']};
+      }},
+      {id:'torcao_testicular', name:'Torção Testicular', keywords:["dor testicular súbita","náusea","vômito","edema escrotal","testículo elevado"], additional:[
+        {id:'tt1', label:'Dor < 6h de evolução'},
+        {id:'tt2', label:'Doppler com ausência de fluxo'},
+        {id:'tt3', label:'Edema/eritema importante'}
+      ], rule:add=>{
+        return {disp:'CROSS/SIRESP', why:['Emergência urológica — janela para salvamento testicular'], actions:['Analgesia na UPA, contatar CROSS/SIRESP para urologia urgente']};
+      }},
+      {id:'retencao_urinaria', name:'Retenção Urinária Aguda', keywords:["anúria","dor suprapúbica","distensão abdominal"], additional:[
+        {id:'ru1', label:'Falha na tentativa de passagem de sonda vesical'}
+      ], rule:add=>{
+        if(add.ru1) return {disp:'CROSS/SIRESP', why:['Retenção complicada — avaliação da cirurgia geral'], actions:['solicitar avaliação CROSS/SIRESP para cirurgia geral']};
+        return {disp:'Alta', why:['Retenção urinária não complicada'], actions:['Sondagem vesical na UPA, alfabloqueador, seguir com urologia eletiva']};
+      }},
+      {id:'descarga_uretral', name:'Descarga Uretral (DST)', keywords:["corrimento uretral","disúria","prurido uretral"], additional:[
+        {id:'du1', label:'Febre/artrite (síndrome de Reiter)'},
+        {id:'du2', label:'Epididimite/orquite'},
+        {id:'du3', label:'Gestante'},
+        {id:'du4', label:'HIV+'}
+      ], rule:add=>{
+        if(add.du1||add.du2) return {disp:'Observação/Estabilização', why:['Complicação de DST'], actions:['ATB na UPA, observar 12-24h na UPA']};
+        return {disp:'Alta', why:['DST não complicada'], actions:['ATB na UPA, notificação, orientação']};
+      }},
+      {id:'leucocituria_assintomatica', name:'Leucocitúria Assintomática', keywords:["exame de urina alterado sem sintomas"], additional:[
+        {id:'la1', label:'Gestante'},
+        {id:'la2', label:'Transplantado renal'},
+        {id:'la3', label:'Procedimento urológico recente'},
+        {id:'la4', label:'Cateterismo urinário'}
+      ], rule:add=>{
+        if(add.la1||add.la2) return {disp:'Alta', why:['Tratar profilaticamente'], actions:['ATB, reavaliação']};
+        return {disp:'Alta', why:['Sem necessidade de tratamento'], actions:['Reavaliação, orientação']};
+      }}
+    ]
+  },
+
+  "Endócrino": {
+    icon: "🩸",
+    symptoms: ["glicemia alta","poliúria","polidipsia","confusão","sudorese","tremor","taquicardia","náusea","vômito","perda de peso","fome excessiva","fadiga","obnubilação","poliúria","astenia"],
+    diagnoses: [
+      {id:'ceto', name:'Cetoacidose Diabética (CAD)', keywords:["glicemia alta","desidratação","vômito","acidose","poliúria","polidipsia","confusão"], additional:[
+        {id:'e1', label:'Glicemia > 400'},
+        {id:'e2', label:'Alteração de consciência / confusão'},
+        {id:'e3', label:'pH < 7.3'},
+        {id:'e4', label:'Cetonúria +++'}
+      ], rule:add=>{
+        if(add.e1||add.e2||add.e3||add.e4) return {disp:'Internação', why:['CAD exige internação e tratamento intensivo'], actions:['Hidratação EV na UPA, correção de K, insulina IV, internar no Hospital São Lucas']};
+        return {disp:'Observação/Estabilização', why:['Hiperglicemia sem sinais graves — monitorar na UPA'], actions:['Hidratação na UPA, reavaliar, exames, observar 12-24h na UPA']};
+      }},
+      {id:'hipo', name:'Hipoglicemia Sintomática', keywords:["confusão","sudorese","letargia","convulsão","glicemia baixa","tremor","taquicardia"], additional:[
+        {id:'h1', label:'Não recuperou após glicose'},
+        {id:'h2', label:'Convulsão/coma'},
+        {id:'h3', label:'Paciente em insulina/sulfonilureia'},
+        {id:'h4', label:'Recorrência'}
+      ], rule:add=>{
+        if(add.h1||add.h2||add.h4) return {disp:'Observação/Estabilização', why:['Hipoglicemia refratária — tratamento na UPA'], actions:['Glicose IV na UPA, verificar causa, observar 12-24h na UPA']};
+        return {disp:'Observação/Estabilização', why:['Recuperado após glicose — observar e investigar causa'], actions:['Observar 4-6h na UPA, orientar ajuste medicação']};
+      }},
+      {id:'hiperosmolar', name:'Estado Hiperglicêmico Hiperosmolar', keywords:["glicemia alta","desidratação","confusão","obnubilação","poliúria"], additional:[
+        {id:'hh1', label:'Osmolaridade > 320 mOsm/kg'},
+        {id:'hh2', label:'Alteração de consciência'},
+        {id:'hh3', label:'Glicemia > 600'},
+        {id:'hh4', label:'Idoso/comorbidades'}
+      ], rule:add=>{
+        return {disp:'Internação', why:['Estado hiperosmolar — risco de complicações'], actions:['Hidratação cuidadosa na UPA, correção eletrolítica, insulina, internar no Hospital São Lucas']};
+      }},      
+      {id:'hiperglicemia_compensada', name:'Diabetes com Hiperglicemia Compensada', keywords:["glicemia alta","poliúria","polidipsia","fadiga"], additional:[
+        {id:'hc1', label:'Glicemia > 400'},
+        {id:'hc2', label:'Cetonas positivas'},
+        {id:'hc3', label:'Desidratação'},
+        {id:'hc4', label:'Infecção concomitante'}
+      ], rule:add=>{
+        if(add.hc1||add.hc2||add.hc3) return {disp:'Observação/Estabilização', why:['Hiperglicemia significativa — tratamento na UPA'], actions:['Hidratação na UPA, ajuste de insulina/medicação, observar 6-12h na UPA']};
+        return {disp:'Alta', why:['Hiperglicemia leve — ajuste ambulatorial'], actions:['Ajuste de medicação, orientação, reavaliação ambulatorial']};
+      }}
+    ]
+  },
+
+  "Hematológico": {
+    icon: "🩸",
+    symptoms: ["fadiga","palidez","taquicardia","dispneia","sangramento","equimoses","petéquias","febre","perda de peso","linfadenopatia","hepatoesplenomegalia"],
+    diagnoses: [
+      {id:'anemia', name:'Anemia Sintomática', keywords:["palidez","fadiga","taquicardia","dispneia","tontura"], additional:[
+        {id:'an1', label:'Hb < 7 g/dL'},        
+        {id:'an2', label:'Comorbidades cardiorrespiratórias'}
+      ], rule:add=>{
+        if(add.an1||add.an2) return {disp:'Internação', why:['Anemia grave/sintomática — necessário reposição urgente'], actions:['Transfusão na UPA, investigação, solicitar internação no Hospital São Lucas']};
+        return {disp:'Alta', why:['Anemia leve/moderada'], actions:['Investigação ambulatorial, suplementação, encaminhamento eletivo']};
+      }},
+      {id:'sindrome_mielodisplasica', name:'Síndrome Mielodisplásica', keywords:["citopenias","fadiga","infecções recorrentes","sangramento"], additional:[
+        {id:'sm1', label:'Neutropenia febril sem foco definido'},
+        {id:'sm2', label:'Bicitopenia com manifestação hemorrágica'},
+        {id:'sm3', label:'Pancitopenia com manifestações clínicas'},
+        {id:'sm4', label:'Transformação leucêmica'}
+      ], rule:add=>{
+        if(add.sm1||add.sm2||add.sm3) return {disp:'CROSS/SIRESP', why:['Citopenia grave — avaliação hematológica urgente'], actions:['Suporte na UPA, comunicar CROSS/SIRESP para hematologia']};
+        return {disp:'Alta', why:['SMD estável'], actions:['Encaminhamento hematologia eletivo, seguimento']};
+      }}
+    ]
+  },
+
+  "Infecciosas": {
+    icon: "🦠",
+    symptoms: ["febre","calafrios","mal-estar","cefaleia","mialgia","artralgia","rash","vômito","diarreia","tosse","dor de garganta","linfadenopatia"],
+    diagnoses: [
+      {id:'dengue', name:'Dengue', keywords:["febre","cefaleia","mialgia","artralgia","rash","vômito","dor retroorbitária"], additional:[
+        {id:'de1', label:'Sinais de alarme (dor abdominal intensa, vômitos persistentes)'},
+        {id:'de2', label:'Sinais de choque (hipotensão, taquicardia)'},
+        {id:'de3', label:'Sangramento importante'},
+        {id:'de4', label:'Gestante/criança < 2 anos'}
+      ], rule:add=>{
+        if(add.de1||add.de2||add.de3) return {disp:'Internação', why:['Dengue grave — risco de choque'], actions:['Hidratação IV na UPA, monitorização, internar no Hospital São Lucas']};
+        return {disp:'Observação/Estabilização', why:['Dengue sem sinais de alarme'], actions:['Hidratação oral/IV na UPA, observar 12-24h na UPA']};
+      }},
+      {id:'leptospirose', name:'Leptospirose', keywords:["febre","cefaleia","mialgia","conjuntivite","icterícia","insuficiência renal"], additional:[
+        {id:'lp1', label:'Icterícia'},
+        {id:'lp2', label:'Insuficiência renal'},
+        {id:'lp3', label:'Hemorragia pulmonar'},
+        {id:'lp4', label:'Choque/sepse'}
+      ], rule:add=>{
+        if(add.lp1||add.lp2||add.lp3||add.lp4) return {disp:'Internação', why:['Leptospirose grave — síndrome de Weil'], actions:['ATB IV na UPA, suporte, internar no Hospital São Lucas']};
+        return {disp:'Observação/Estabilização', why:['Leptospirose leve'], actions:['ATB oral, hidratação, observar 12-24h na UPA']};
+      }},
+      {id:'febre_maculosa', name:'Febre Maculosa', keywords:["febre","cefaleia","mialgia","rash","história de picada de carrapato"], additional:[
+        {id:'fm1', label:'Sinais neurológicos'},
+        {id:'fm2', label:'Sinais de choque'},
+        {id:'fm3', label:'Rash hemorrágico'},
+        {id:'fm4', label:'Insuficiência renal'}
+      ], rule:add=>{
+        if(add.fm1||add.fm2||add.fm3||add.fm4) return {disp:'Internação', why:['Febre maculosa grave'], actions:['ATB IV na UPA, suporte, internar no Hospital São Lucas']};
+        return {disp:'Observação/Estabilização', why:['Febre maculosa suspeita'], actions:['ATB oral, observar 12-24h na UPA']};
+      }},
+      {id:'intoxicacao_etilica', name:'Intoxicação Etilica Aguda', keywords:["hálito etílico","confusão","náusea","vômito","ataxia","depressão do SNC"], additional:[
+        {id:'ie1', label:'Depressão respiratória'},
+        {id:'ie2', label:'Trauma associado'},
+        {id:'ie3', label:'Hipoglicemia'},
+        {id:'ie4', label:'Instabilidade hemodinâmica'}
+      ], rule:add=>{
+        if(add.ie1||add.ie2||add.ie4) return {disp:'Observação/Estabilização', why:['Intoxicação grave'], actions:['Suporte na UPA, observar 12-24h na UPA']};
+        return {disp:'Observação/Estabilização', why:['Intoxicação leve/moderada'], actions:['Observar até despertar e manter entendimento, hidratação']};
+      }}
+    ]
+  },
+
+  "Ofídico": {
+    icon: "🐍",
+    symptoms: ["dor local intensa","edema","equimose","necrose","parestesia","vômito","hipotensão","sangramento"],
+    diagnoses: [
+      {id:'acidente_ofidico', name:'Acidente Ofídico (Serpentes)', keywords:["dor local intensa","edema","equimose","necrose","parestesia","vômito","hipotensão","sangramento"], additional:[
+        {id:'ao1', label:'Sinais de envenenamento sistêmico'},
+        {id:'ao2', label:'Edema progressivo rápido'},
+        {id:'ao3', label:'Sinais hemorrágicos'},
+        {id:'ao4', label:'Criança < 12 anos'}
+      ], rule:add=>{
+        if(add.ao1||add.ao2||add.ao3) return {disp:'CROSS/SIRESP', why:['Envenenamento grave — soro antiofídico necessário'], actions:['Imobilização, analgesia, fazer contato com Instituto Butantan para orientações, contatar CROSS/SIRESP para centro de referência']};
+        return {disp:'Observação/Estabilização', why:['Acidente leve'], actions:['Imobilização, analgesia, fazer contato com Instituto Butantan para orientações, observar 12-24h na UPA']};
+      }}
+    ]
+  },
+
+  "Psiquiátrico": {
+    icon: "🧠",
+    symptoms: ["agitação","ideação suicida","delirium","alucinações","risco para terceiros","despersonalização","ansiedade","depressão","mania","catatonia","automutilação","agressividade","confusão"],
+    diagnoses: [
+      {id:'agita', name:'Agitação Psicomotora / Risco', keywords:["agitação","risco para terceiros","ideação suicida","agressividade","automutilação"], additional:[
+        {id:'s1', label:'Risco iminente para si/terceiros'},
+        {id:'s2', label:'Uso de substância com instabilidade'},
+        {id:'s3', label:'Tentativa suicida recente'},
+        {id:'s4', label:'Necessidade de contenção'}
+      ], rule:add=>{
+        if(add.s1||add.s3) return {disp:'CROSS/SIRESP', why:['Risco grave — avaliação psiquiátrica urgente'], actions:['Contenção na UPA, sedação, contactar CROSS/SIRESP para psiquiatria']};
+        return {disp:'Observação/Estabilização', why:['Agitação controlável — tratamento na UPA'], actions:['Sedação leve na UPA, avaliação, observar 6-12h na UPA']};
+      }},
+      {id:'delirium', name:'Delirium (Causa Orgânica Suspeita)', keywords:["delirium","confusão","alucinações","instabilidade","agitação"], additional:[
+        {id:'d1', label:'Sinais de infecção / sepse'},
+        {id:'d2', label:'Hipoglicemia / desequilíbrio metabólico'},
+        {id:'d3', label:'Intoxicação/abstinência'},
+        {id:'d4', label:'Idoso/comorbidades'}
+      ], rule:add=>{
+        if(add.d1||add.d2||add.d3) return {disp:'Observação/Estabilização', why:['Delirium com causa orgânica — investigar e tratar na UPA'], actions:['Corrigir causa na UPA, exames, observar 12-24h na UPA']};
+        return {disp:'Observação/Estabilização', why:['Delirium leve/moderado — observar na UPA'], actions:['Investigar causas, reverter fatores contribuintes, observar 12h na UPA']};
+      }},
+      {id:'overdose', name:'Overdose/Intoxicação Psicoativa', keywords:["depressão do SNC","midríase","miose","agitação","convulsão","arritmia"], additional:[
+        {id:'od1', label:'Depressão respiratória'},
+        {id:'od2', label:'Instabilidade hemodinâmica'},
+        {id:'od3', label:'Substância conhecida grave'},
+        {id:'od4', label:'Necessidade de antídoto específico'}
+      ], rule:add=>{
+        if(add.od1||add.od2) return {disp:'Observação/Estabilização', why:['Risco vital — tratamento na UPA'], actions:['Suporte ABC na UPA, contato com CEATOX e antídoto se disponível, solicitar internação após estabilização.']};
+        return {disp:'Observação/Estabilização', why:['Observar até eliminação na UPA'], actions:['Observação 6-12h na UPA, monitor, antídoto se indicado']};
+      }}
+    ]
+  },
+
+  "Outros": {
+    icon: "🔄",
+    symptoms: ["febre isolada","queda","mal-estar","choque","trauma fechado","dor torácica atípica","fadiga","astenia","perda de peso","linfadenopatia","artralgia","mialgia","rash"],
+    diagnoses: [
+      {id:'sepse', name:'Sepse / Choque Séptico', keywords:["febre isolada","hipotensão","taquicardia","rebaixamento","mal-estar","fadiga"], additional:[
+        {id:'sr1', label:'<a href="https://www.mdcalc.com/qsofa-quick-sofa-score-sepsis" target="_blank" class="score-link">qSOFA</a> ≥2 (FR alta/confusão/PA baixa)'},
+        {id:'sr2', label:'Lactato elevado / falência orgânica'},
+        {id:'sr3', label:'Foco infeccioso identificado'},
+        {id:'sr4', label:'Immunossupressão'}
+      ], rule:add=>{
+        if(add.sr1||add.sr2) return {disp:'Internação', why:['Sepse grave/choque séptico — internação em UTI'], actions:['ATB empírico IV na UPA, culturas, lactato, ressuscitação volêmica, internar UTI Hospital São Lucas']};
+        return {disp:'Observação/Estabilização', why:['Sepse sem choque — investigar e tratar na UPA'], actions:['Exames na UPA, ATB se indicado, observar ≤24h na UPA']};
+      }},
+      {id:'intox_exo', name:'Intoxicação Exógena (Overdose)', keywords:["exposição","sonolência","náusea","vômito","midríase","miose","convulsão","arritmia"], additional:[
+        {id:'to1', label:'Comprometimento de via aérea'},
+        {id:'to2', label:'Instabilidade hemodinâmica'},
+        {id:'to3', label:'Convulsões ou coma'},
+        {id:'to4', label:'Substância com antídoto específico'}
+      ], rule:add=>{
+        if(add.to1||add.to2||add.to3) return {disp:'Observação/Estabilização', why:['Intoxicação grave — tratamento na UPA'], actions:['Suporte ABC na UPA, contato com CEATOX e antídoto se disponível, considerar intubação na UPA, solicitar internação se necessário']};
+        return {disp:'Observação/Estabilização', why:['Intoxicação leve/moderada — observar na UPA'], actions:['Observação 6-12h na UPA, monitor, contato com CEATOX e antídoto se indicado']};
+      }},
+      {id:'trauma', name:'Trauma / Politrauma', keywords:["trauma","queda","impacto","hemorragia","fratura","dor local","edema"], additional:[
+        {id:'tr1', label:'Instabilidade hemodinâmica / sangramento ativo'},
+        {id:'tr2', label:'Lesão de cabeça com GCS baixa'},
+        {id:'tr3', label:'Trauma raquimedular'},
+        {id:'tr4', label:'Trauma de tórax/abdome'}
+      ], rule:add=>{
+        if(add.tr1||add.tr2||add.tr3||add.tr4) return {disp:'CROSS/SIRESP', why:['Trauma grave — encaminhamento para centro trauma'], actions:['ATLS na UPA, controle hemorragia, estabilização, transferir via CROSS/SIRESP']};
+        return {disp:'Observação/Estabilização', why:['Trauma leve/moderado — tratamento na UPA'], actions:['Imobilização na UPA, analgesia, exames de imagem na UPA, encaminhar para Ortopedista se necessário, observar 12-24h na UPA']};
+      }},
+      {id:'anafilaxia', name:'Anafilaxia', keywords:["rash","edema","dispneia","hipotensão","taquicardia","prurido"], additional:[
+        {id:'an1', label:'Comprometimento respiratório'},
+        {id:'an2', label:'Instabilidade hemodinâmica'},
+        {id:'an3', label:'Exposição conhecida a alérgeno'},
+        {id:'an4', label:'Angioedema de via aérea'}
+      ], rule:add=>{
+        if(add.an1||add.an2||add.an4) return {disp:'Observação/Estabilização', why:['Anafilaxia grave — tratamento na UPA'], actions:['Adrenalina IM na UPA, suporte ABC, corticoide, anti-histamínico, observar 12-24h na UPA e solicitar internação se necessário']};
+        return {disp:'Observação/Estabilização', why:['Reação alérgica moderada — tratamento na UPA'], actions:['Corticoide na UPA, anti-histamínico, observar 4-6h na UPA']};
+      }}
+    ]
+  }
+};
+
+// --------- UI state ----------
+let allDiagnoses = [];
+let chosenDiagnosis = null;
+let currentSystem = null;
+
+// Renderizar sistemas (tópicos)
+function renderSystems() {
+  const container = document.getElementById('systems-list');
+  container.innerHTML = '';
+  
+  Object.keys(DB).forEach(system => {
+    const systemData = DB[system];
+    const card = document.createElement('div');
+    card.className = 'system-card';
+    card.innerHTML = `
+      <div class="system-icon">${systemData.icon}</div>
+      <div class="system-name">${system}</div>
+    `;
+    card.onclick = () => selectSystem(system);
+    container.appendChild(card);
+  });
+}
+
+// Selecionar sistema
+function selectSystem(system) {
+  currentSystem = system;
+  document.getElementById('page-systems').style.display = 'none';
+  document.getElementById('page-diagnoses').style.display = 'block';
+  renderSystemDiagnoses(system);
+}
+
+// Renderizar diagnósticos de um sistema
+function renderSystemDiagnoses(system) {
+  const systemData = DB[system];
+  document.getElementById('system-title').textContent = `Diagnósticos - ${system}`;
+  document.getElementById('system-subtitle').textContent = `Selecione um diagnóstico do sistema ${system} para iniciar a avaliação`;
+  
+  const container = document.getElementById('diagnoses-list');
+  container.innerHTML = '';
+  
+  systemData.diagnoses.forEach(d => {
+    const card = document.createElement('div');
+    card.className = 'diagnosis-card';
+    
+    const keywordsHTML = d.keywords && d.keywords.length > 0 
+      ? `<div class="diagnosis-keywords">${d.keywords.slice(0, 4).map(k => `<span class="keyword-tag">${k}</span>`).join('')}</div>`
+      : '';
+    
+    card.innerHTML = `
+      <div class="diagnosis-header">
+        <div>
+          <div class="diagnosis-name">${d.name}</div>
+        </div>
+      </div>
+      ${keywordsHTML}
+    `;
+    
+    card.onclick = () => selectDiagnosis({
+      ...d,
+      system: system,
+      systemIcon: systemData.icon
+    });
+    container.appendChild(card);
+  });
+}
+
+// Selecionar diagnóstico
+function selectDiagnosis(d) {
+  chosenDiagnosis = d;
+  document.getElementById('page-diagnoses').style.display = 'none';
+  document.getElementById('page-additional').style.display = 'block';
+  renderAdditionalFields(d);
+}
+
+// Renderizar campos adicionais COM OPÇÃO "NENHUM"
+function renderAdditionalFields(d) {
+  const title = document.getElementById('add-title'); 
+  title.textContent = `Dados Adicionais — ${d.name}`;
+  const desc = document.getElementById('add-desc'); 
+  desc.textContent = 'Marque os sinais de gravidade ou fatores que alteram a conduta:';
+  const list = document.getElementById('additional-list');
+  list.innerHTML = '';
+  
+  const additional = d.additional || [];
+  
+  if (additional.length > 0) {
+    additional.forEach(a => {
+      const item = document.createElement('div');
+      item.className = 'additional-item';
+      item.innerHTML = `
+        <input type="checkbox" class="additional-checkbox" data-a="${a.id}">
+        <span class="additional-text">${a.label}</span>
+      `;
+      list.appendChild(item);
+    });
+  } else {
+    // Opções padrão quando não há dados adicionais específicos
+    const common = [
+      {id:'flag_viaa', label:'Comprometimento de via aérea'},
+      {id:'flag_instab', label:'Instabilidade hemodinâmica (PA baixa/hipotensão)'},
+      {id:'flag_conv', label:'Convulsões / rebaixamento do nível de consciência'},
+      {id:'flag_hipox', label:'Hipoxemia (SpO2 <92%)'},
+      {id:'flag_sepsis', label:'Sinais de sepse (hipotensão, lactato alto)'}
+    ];
+    
+    common.forEach(a => {
+      const item = document.createElement('div');
+      item.className = 'additional-item';
+      item.innerHTML = `
+        <input type="checkbox" class="additional-checkbox" data-a="${a.id}">
+        <span class="additional-text">${a.label}</span>
+      `;
+      list.appendChild(item);
+    });
+  }
+  
+  // Adiciona opção "Nenhum dos descritos acima"
+  const noneItem = document.createElement('div');
+  noneItem.className = 'additional-item';
+  noneItem.innerHTML = `
+    <input type="checkbox" class="additional-checkbox" data-a="none" id="none-checkbox">
+    <span class="additional-text" style="color: var(--muted)">Nenhum dos descritos acima</span>
+  `;
+  list.appendChild(noneItem);
+  
+  // Lógica para desmarcar outros quando "nenhum" é selecionado
+  const noneCheckbox = document.getElementById('none-checkbox');
+  noneCheckbox.addEventListener('change', function() {
+    const allCheckboxes = document.querySelectorAll('.additional-checkbox');
+    if (this.checked) {
+      allCheckboxes.forEach(cb => {
+        if (cb !== this) cb.checked = false;
+      });
+    }
+  });
+  
+  // Lógica para desmarcar "nenhum" quando outros são selecionados
+  const otherCheckboxes = document.querySelectorAll('.additional-checkbox:not(#none-checkbox)');
+  otherCheckboxes.forEach(cb => {
+    cb.addEventListener('change', function() {
+      if (this.checked) {
+        noneCheckbox.checked = false;
+      }
+    });
+  });
+}
+
+// Coletar dados adicionais
+function collectAdditional() {
+  const checks = Array.from(document.querySelectorAll('#additional-list .additional-checkbox'));
+  const addObj = {};
+  checks.forEach(c => {
+    if (c.checked && c.dataset.a !== 'none') {
+      addObj[c.dataset.a] = true;
+    }
+  });
+  return addObj;
+}
+
+// Mostrar conduta
+function showConduct(res) {
+  document.getElementById('page-additional').style.display = 'none';
+  document.getElementById('page-conduct').style.display = 'block';
+  const container = document.getElementById('conduct-result');
+  container.innerHTML = '';
+  
+  // A) Adicionar título com o diagnóstico mantido
+  const title = document.createElement('div');
+  title.className = 'conduct-diagnosis-title';
+  title.textContent = chosenDiagnosis.name;
+  container.appendChild(title);
+  
+  // Substituir "Observação" por "Observação/Estabilização"
+  let dispText = res.disp;
+  if (dispText === 'Observação') {
+    dispText = 'Observação/Estabilização';
+  }
+  
+  const dispClass = dispText.toLowerCase().replace('ç', 'c').replace('ã', 'a').split(' ')[0];
+  const dispositionIcon = {
+    'alta': 'fas fa-home',
+    'observacao': 'fas fa-bed',
+    'internacao': 'fas fa-hospital',
+    'cross': 'fas fa-ambulance'
+  }[dispClass] || 'fas fa-stethoscope';
+  
+  const h = document.createElement('h3');
+  h.innerHTML = `
+    <div class="disposition-badge disposition-${dispClass}">
+      <i class="${dispositionIcon}"></i>
+      ${dispText}
+    </div>
+  `;
+  container.appendChild(h);
+  
+  // Adicionar aviso para internação sem vaga
+  if (res.disp === 'Internação') {
+    const warning = document.createElement('div');
+    warning.className = 'vaga-warning';
+    warning.innerHTML = `
+      <i class="fas fa-exclamation-triangle"></i>
+      <div>
+        <p><strong>ATENÇÃO:</strong> Se não houver vaga disponível no Hospital São Lucas, o paciente deve ser inserido no sistema CROSS/SIRESP para busca de vaga em outro hospital da rede.</p>
+      </div>
+    `;
+    container.appendChild(warning);
+  }
+  
+  // D) Adicionar link do Butantan para acidentes ofídicos, aranhas, escorpiões, taturanas
+  const envenenamentos = ['acidente_ofidico', 'picada_aranha'];
+  if (envenenamentos.includes(chosenDiagnosis.id)) {
+    const butantanLink = document.createElement('div');
+    butantanLink.className = 'butantan-link';
+    butantanLink.innerHTML = `
+      <i class="fas fa-external-link-alt"></i>
+      <div>
+        <p><strong>CONTATO BUTANTAN:</strong> Para orientações específicas sobre acidentes com animais peçonhentos, consulte o Instituto Butantan: 
+        <a href="https://butantan.gov.br/atendimento-medico/primeiro-socorros" target="_blank">butantan.gov.br/atendimento-medico/primeiro-socorros</a></p>
+      </div>
+    `;
+    container.appendChild(butantanLink);
+  }
+  
+  const why = document.createElement('div');
+  why.innerHTML = `
+    <div class="section-title"><i class="fas fa-exclamation-circle"></i> Razões</div>
+    <ul>${(res.why || []).map(i => `<li>${i}</li>`).join('')}</ul>
+  `;
+  container.appendChild(why);
+  
+  // Apresentação Clínica Clássica (B) - removidos "Exames complementares sugeridos:" e "Diagnósticos diferenciais:"
+  const presentation = document.createElement('div');
+  presentation.className = 'clinical-presentation';
+  presentation.innerHTML = `
+    <div class="clinical-presentation-title"><i class="fas fa-clipboard-check"></i> Apresentação Clínica Clássica</div>
+    <ul>
+      <li>Principais sinais: ${chosenDiagnosis.keywords.slice(0, 5).join(', ')}</li>
+      <li>Evolução típica: Aguda/subaguda conforme gravidade</li>
+    </ul>
+  `;
+  container.appendChild(presentation);
+  
+  const ex = document.createElement('div');
+  ex.innerHTML = `
+    <div class="section-title"><i class="fas fa-vial"></i> Ações/Exames Iniciais na UPA</div>
+    <ul>${(res.actions || ['Exames laboratoriais básicos (hemograma, eletrólitos, função renal/hepática)', 'ECG se indicado', 'RX/TC conforme suspeita clínica (TC sem contraste)', 'Monitorização contínua de sinais vitais']).map(it => `<li>${it}</li>`).join('')}</ul>
+  `;
+  container.appendChild(ex);
+}
+
+// Navegação
+document.getElementById('back-to-systems').onclick = () => {
+  document.getElementById('page-diagnoses').style.display = 'none';
+  document.getElementById('page-systems').style.display = 'block';
+};
+
+document.getElementById('back-to-diagnoses').onclick = () => {
+  document.getElementById('page-additional').style.display = 'none';
+  document.getElementById('page-diagnoses').style.display = 'block';
+};
+
+document.getElementById('back-to-additional').onclick = () => {
+  document.getElementById('page-conduct').style.display = 'none';
+  document.getElementById('page-additional').style.display = 'block';
+};
+
+document.getElementById('clear-add').onclick = () => renderAdditionalFields(chosenDiagnosis);
+
+// Ir para conduta
+document.getElementById('to-conduct').onclick = () => {
+  const addObj = collectAdditional();
+  let res;
+  try {
+    res = chosenDiagnosis.rule(addObj || {});
+  } catch(e) {
+    const hasRed = Object.values(addObj).some(v => v === true);
+    res = hasRed ? {disp:'Internação', why:['Sinais de gravidade detectados'], actions:['Estabilizar e internar']} : {disp:'Observação', why:['Sem sinais de gravidade definidos'], actions:['Monitorizar e reavaliar ≤24h']};
+  }
+  showConduct(res);
+};
+
+// Novo paciente
+document.getElementById('start-over').onclick = () => location.reload();
+
+// Inicializar a aplicação
+renderSystems();
+</script>
+</body>
+</html>
